@@ -61,7 +61,7 @@ const CLUBS_SIN_VERIFICAR = new Set([
   'kapital-valencia', 'unic-valencia', 'la-sala-club-valencia', 'eslabon-valencia', 'hanger-valencia',
   'la-casa-del-sonido', 'la-playa-club', 'morgan-valencia', 'motel-connect', 'state-club-valencia',
   // Sevilla
-  'discotheque-sevilla', 'eslabon-sevilla',
+  'discotheque-sevilla', 'eslabon-sevilla', 'antique-teatro-sevilla',
   // Malaga
   'booga-beach-malaga', 'mala-compania-malaga', 'purobeach-malaga', 'salsa-latina-malaga',
   // Bilbao
@@ -1833,6 +1833,11 @@ const CLUB_META_DESC: Record<string, Record<string, string>> = {
     en: 'Dinner, cabaret and club at the Marina Ibiza harbour. Restaurant from 8:30pm, club 1am to 6am. Dress elegant; 18+, no exceptions.',
     de: 'Dinner, Cabaret und Club im Hafen Marina Ibiza. Restaurant ab 20:30 Uhr, Club 1 bis 6 Uhr. Elegante Kleidung, ab 18 ohne Ausnahme.',
   },
+  'panama': {
+    es: 'Club y sala de conciertos en una antigua central eléctrica junto al agua, en los Docklands del este de Ámsterdam. Unas 1.000 personas, abierto desde 2001.',
+    en: 'Club and concert venue in a former power station on the water in Amsterdam’s Eastern Docklands. Around 1,000 capacity, open since 2001.',
+    de: 'Club und Konzertsaal in einem ehemaligen Kraftwerk am Wasser in Amsterdams östlichen Docklands. Rund 1.000 Gäste, seit 2001 geöffnet.',
+  },
 }
 
 export function clubMetaDescription(partes: DescPartes, locale: string, respaldo?: string | null) {
@@ -3173,19 +3178,19 @@ const CLUB_FAQS: Record<string, Record<string, ZoneFaq[]>> = {
     es: [
       { q: '¿Cómo es una noche en Cova Santa?', a: 'Empieza al aire libre, con luz de día, y a partir de las 23:00 la fiesta se mete en el club interior. Lo normal es abrir de 19:00 a 06:00, aunque hay fiestas que arrancan a las cuatro de la tarde.' },
       { q: '¿Qué fiestas tiene?', a: 'Los domingos son de Pantheøn, de mayo a principios de octubre. Gala by Ibán Mendoza ocupa algunos jueves sueltos, también está Woomoon y hay especiales como The Soundgarden de Nick Warren.' },
-      { q: '¿Cuándo es la temporada?', a: 'En 2026 abrió el sábado 2 de mayo y cierra el viernes 9 de octubre.' },
+      { q: '¿Cuándo es la temporada?', a: 'Abre solo en verano. La temporada 2026 se anunció del sábado 2 de mayo al viernes 9 de octubre; las fechas de 2027 aún no se conocen.' },
       { q: '¿Cómo se llega?', a: 'Está en el kilómetro 7 de la carretera de Sant Josep, en el desvío hacia Sa Caleta. Hace falta coche o taxi.' },
     ],
     en: [
       { q: 'What is a night at Cova Santa like?', a: 'It starts outdoors in daylight, and from 11pm the party moves into the indoor club. Usual hours are 7pm to 6am, though some parties kick off at 4pm.' },
       { q: 'Which parties are on?', a: 'Sundays belong to Pantheøn, May to early October. Gala by Ibán Mendoza takes some Thursdays, there is Woomoon, and specials such as Nick Warren’s The Soundgarden.' },
-      { q: 'When is the season?', a: 'In 2026 it opened on Saturday 2 May and closes on Friday 9 October.' },
+      { q: 'When is the season?', a: 'Summer only. The 2026 season was announced from Saturday 2 May to Friday 9 October; 2027 dates are not out yet.' },
       { q: 'How do I get there?', a: 'At km 7 on the Sant Josep road, at the turn-off for Sa Caleta. You will need a car or taxi.' },
     ],
     de: [
       { q: 'Wie läuft eine Nacht in Cova Santa ab?', a: 'Sie beginnt draußen bei Tageslicht, ab 23 Uhr zieht die Party in den Club drinnen. Üblich ist 19 bis 6 Uhr, manche Partys starten schon um 16 Uhr.' },
       { q: 'Welche Partys gibt es?', a: 'Sonntags Pantheøn, von Mai bis Anfang Oktober. Gala by Ibán Mendoza an einzelnen Donnerstagen, dazu Woomoon und Specials wie Nick Warrens The Soundgarden.' },
-      { q: 'Wann ist Saison?', a: '2026 eröffnete sie am Samstag, 2. Mai, und schließt am Freitag, 9. Oktober.' },
+      { q: 'Wann ist Saison?', a: 'Nur im Sommer. Die Saison 2026 war vom Samstag, 2. Mai, bis Freitag, 9. Oktober angekündigt; die Termine für 2027 stehen noch nicht fest.' },
       { q: 'Wie komme ich hin?', a: 'An Kilometer 7 der Straße nach Sant Josep, an der Abzweigung nach Sa Caleta. Man braucht Auto oder Taxi.' },
     ],
   },
@@ -3207,6 +3212,26 @@ const CLUB_FAQS: Record<string, Record<string, ZoneFaq[]>> = {
       { q: 'Was kostet es?', a: 'Der Club kostet 40 bis 50 € je nach Promoter, VIP-Tische ab etwa 200 € pro Person. Das Dinner mit Cabaret ist deutlich teurer und Wochen im Voraus ausgebucht.' },
       { q: 'Was soll ich anziehen?', a: 'Etwas Elegantes. Keine Badesachen, kurzen Hosen, Flip-Flops oder nackten Oberkörper, Männer nicht im Tanktop. Mindestalter 18, auch in Begleitung der Eltern.' },
       { q: 'Ist Lío noch in der Marina Ibiza?', a: 'Ja, 2026 blieb es dank einer Übergangslösung mit Marina Ibiza im Hafen. Die Gruppe plant später einen Umzug ins Hotel Corso, für 2027 lohnt sich ein Blick vorab.' },
+    ],
+  },
+  'panama': {
+    es: [
+      { q: '¿Qué tipo de fiestas hay en Panama?', a: 'Abre viernes y sábados todo el año y la programación cambia cada noche: techno, house, trance, hardstyle, urbano, amapiano y fiestas de los 80 y 90. Entre semana hay conciertos y alguna noche suelta, como Hitsig, de house y tech house.' },
+      { q: '¿Qué es el edificio?', a: 'Una antigua central eléctrica del puerto de Ámsterdam, a orillas del agua. Además del club tiene sala de conciertos y restaurante, con capacidad para unas 1.000 personas.' },
+      { q: '¿Tiene buena fama?', a: 'Lleva abierto desde 2001 y estuvo en el top 100 de DJ Mag (puesto 63 en 2018 y 84 en 2021). Las reseñas de público están más divididas, así que conviene mirar quién pincha esa noche.' },
+      { q: '¿Dónde está?', a: 'En Oostelijke Handelskade 4, en los Docklands del este (Oostelijk Havengebied), junto al agua.' },
+    ],
+    en: [
+      { q: 'What kind of parties does Panama have?', a: 'It opens Fridays and Saturdays all year and the line-up changes nightly: techno, house, trance, hardstyle, urban, amapiano and 80s and 90s nights. Midweek there are concerts and the odd party, such as Hitsig, a house and tech house night.' },
+      { q: 'What is the building?', a: 'A former power station of Amsterdam harbour, right on the water. Besides the club it has a concert hall and restaurant, with room for about 1,000 people.' },
+      { q: 'Is it any good?', a: 'It has been open since 2001 and made DJ Mag’s Top 100 Clubs (63rd in 2018, 84th in 2021). Visitor reviews are more mixed, so check who is playing that night.' },
+      { q: 'Where is it?', a: 'At Oostelijke Handelskade 4 in the Eastern Docklands (Oostelijk Havengebied), on the waterfront.' },
+    ],
+    de: [
+      { q: 'Welche Partys gibt es im Panama?', a: 'Freitags und samstags das ganze Jahr, mit wechselndem Programm: Techno, House, Trance, Hardstyle, Urban, Amapiano und 80er- und 90er-Partys. Unter der Woche Konzerte und einzelne Nächte wie Hitsig mit House und Tech House.' },
+      { q: 'Was ist das für ein Gebäude?', a: 'Ein ehemaliges Kraftwerk des Amsterdamer Hafens direkt am Wasser. Neben dem Club gibt es Konzertsaal und Restaurant, Platz für rund 1.000 Gäste.' },
+      { q: 'Wie ist der Ruf?', a: 'Seit 2001 geöffnet und in den DJ Mag Top 100 Clubs (Platz 63 im Jahr 2018, Platz 84 im Jahr 2021). Die Bewertungen von Gästen sind gemischter, daher vorher schauen, wer auflegt.' },
+      { q: 'Wo liegt es?', a: 'Oostelijke Handelskade 4 in den östlichen Docklands (Oostelijk Havengebied), direkt am Wasser.' },
     ],
   },
 }
