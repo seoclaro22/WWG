@@ -1160,6 +1160,12 @@ export function zoneGuideHeadings(locale: string) {
   return copy[locale] || copy[routing.defaultLocale]
 }
 
+// Una ciudad con guia escrita a mano tiene contenido propio aunque la agenda
+// este vacia (temporada baja), asi que se indexa sin pasar por el umbral.
+export function zoneIsIndexable(zone: string, upcomingEvents: number) {
+  return Boolean(ZONE_GUIDES[zone]) || upcomingEvents >= MIN_EVENTS_TO_INDEX
+}
+
 // undefined si la ciudad no tiene guia investigada: la pagina sigue
 // funcionando igual que antes, sin este bloque.
 export function zoneGuide(zone: string, locale: string): ZoneGuide | undefined {

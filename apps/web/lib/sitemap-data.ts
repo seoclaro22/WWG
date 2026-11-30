@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 import { getSupabaseClient } from '@/lib/supabase'
 import { countUpcomingEvents, fetchClubIdsWithUpcomingEvents, fetchDjIdsWithUpcomingEvents, fetchEvents, fetchZoneGenreCounts, fetchZonesMap } from '@/lib/db'
 import { localizedUrl, hreflangMap } from '@/lib/seo'
-import { MIN_EVENTS_GENRE_INDEX, MIN_EVENTS_TO_INDEX, WHEN_KEYS, clubIsIndexable, djIsIndexable, nearSlug, whenRange, whenSlug } from '@/lib/seo-pages'
+import { MIN_EVENTS_GENRE_INDEX, MIN_EVENTS_TO_INDEX, WHEN_KEYS, clubIsIndexable, djIsIndexable, nearSlug, zoneIsIndexable, whenRange, whenSlug } from '@/lib/seo-pages'
 import { routing } from '@/i18n/routing'
 import { clubPath, djPath, eventPath, genrePath, zoneGenrePath } from '@/lib/hrefs'
 
@@ -152,7 +152,7 @@ export async function zoneEntries(): Promise<Entry[]> {
   await Promise.all(slugs.map(async (slug) => {
     zoneCounts.set(slug, await countUpcomingEvents({ zone: zonesMap.get(slug) as string }))
   }))
-  const indexable = slugs.filter((slug) => (zoneCounts.get(slug) || 0) >= MIN_EVENTS_TO_INDEX)
+  const indexable = slugs.filter((slug) => zoneIsIndexable(zonesMap.get(slug) as string, zoneCounts.get(slug) || 0))
 
   const zones = indexable.flatMap((slug) => entries(`/${slug}`, { changeFrequency: 'daily', priority: 0.8 }))
 

@@ -8,7 +8,7 @@ import { routing } from '@/i18n/routing'
 import { buildAlternates, ogImage } from '@/lib/seo'
 import { dictionaries } from '@/lib/dictionaries'
 import {
-  MIN_EVENTS_GENRE_INDEX, MIN_EVENTS_TO_INDEX, WHEN_KEYS, formatEventDate, relatedLinksLabels, whenMeta, whenSlug,
+  MIN_EVENTS_GENRE_INDEX, WHEN_KEYS, zoneIsIndexable, formatEventDate, relatedLinksLabels, whenMeta, whenSlug,
   zoneFaq, zoneFaqHeading, zoneMeta, zoneGuide, zoneGuideHeadings,
 } from '@/lib/seo-pages'
 import { EventListJsonLd } from '@/components/EventListJsonLd'
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: { locale: string; z
   return {
     title,
     description,
-    ...(count < MIN_EVENTS_TO_INDEX ? { robots: { index: false, follow: true } } : {}),
+    ...(!zoneIsIndexable(zoneName, count) ? { robots: { index: false, follow: true } } : {}),
     alternates: buildAlternates(`/${params.zone}`, params.locale),
     openGraph: { title, description, type: 'website', url: `/${params.zone}`, images },
     twitter: { card: 'summary_large_image', images },

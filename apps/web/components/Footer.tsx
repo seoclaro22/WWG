@@ -4,7 +4,7 @@ import { countUpcomingEvents, fetchEvents, fetchZonesMap } from '@/lib/db'
 import { getSupabaseClient } from '@/lib/supabase'
 import { dictionaries } from '@/lib/dictionaries'
 import { routing } from '@/i18n/routing'
-import { MIN_EVENTS_TO_INDEX, nearMeta, nearSlug, whenMeta, whenRange, whenSlug, WHEN_KEYS } from '@/lib/seo-pages'
+import { MIN_EVENTS_TO_INDEX, zoneIsIndexable, nearMeta, nearSlug, whenMeta, whenRange, whenSlug, WHEN_KEYS } from '@/lib/seo-pages'
 import { listMeta } from '@/lib/seo'
 import { genrePath } from '@/lib/hrefs'
 import { ResetConsentButton } from '@/components/CookieConsent'
@@ -31,7 +31,7 @@ async function loadActiveZones() {
   const zonesMap = await fetchZonesMap()
   const zones = await Promise.all(
     Array.from(zonesMap.entries()).map(async ([slug, name]) => {
-      if ((await countUpcomingEvents({ zone: name })) < MIN_EVENTS_TO_INDEX) return null
+      if (!zoneIsIndexable(name, await countUpcomingEvents({ zone: name }))) return null
       // Cada temporal se comprueba por separado: una ciudad puede tener finde
       // y no tener nada hoy.
       const when = await Promise.all(WHEN_KEYS.map(async (k) => {
