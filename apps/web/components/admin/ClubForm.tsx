@@ -41,12 +41,22 @@ function limpiarHorario(horario: AdminClub['open_hours']) {
   return Object.keys(out).length ? out : null
 }
 
+// La ficha pinta description_i18n[locale] || description: el 'es' del _i18n
+// tiene que moverse con el campo, o el cambio no se ve en la web en español.
+export function clubPayload(club: AdminClub): AdminClub {
+  return club.description_i18n
+    ? { ...club, description_i18n: { ...club.description_i18n, es: club.description || '' } }
+    : club
+}
+
+const conTextoVisible = (c: AdminClub): AdminClub => ({ ...c, description: c.description_i18n?.es || c.description })
+
 // Devuelve el mensaje de error, o null si fue bien.
 export async function saveClub(club: AdminClub): Promise<string | null> {
   const s = supabaseBrowser
   const { error } = club.id
-    ? await s.from('clubs').update(club).eq('id', club.id)
-    : await s.from('clubs').insert({ ...club, status: club.status || 'approved' })
+    ? await s.from('clubs').update(clubPayload(club)).eq('id', club.id)
+    : await s.from('clubs').insert({ ...clubPayload(club), status: club.status || 'approved' })
   return error ? 'No se pudo guardar el club: ' + error.message : null
 }
 
@@ -56,11 +66,11 @@ export function ClubForm({ initial, onCancel, onSave, saving }: {
   onSave: (c: AdminClub) => void
   saving?: boolean
 }) {
-  const [form, setForm] = useState<AdminClub>(initial)
+  const [form, setForm] = useState<AdminClub>(() => conTextoVisible(initial))
   const cover = Array.isArray(initial.images) && initial.images.length ? initial.images[0] : null
   const [image, setImage] = useState<string | null>(cover)
   const [logo, setLogo] = useState<string | null>(initial.logo_url || null)
-  useEffect(() => { setForm(initial) }, [initial])
+  useEffect(() => { setForm(conTextoVisible(initial)) }, [initial])
 
   return (
     <div className="card p-4 space-y-3">

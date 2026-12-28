@@ -17,6 +17,10 @@ export type AdminDJ = {
   socials?: any
 }
 
+// La ficha pinta i18n[locale] || base: si el 'es' del _i18n no se mueve con el
+// campo, lo que se escribe aqui no llega a verse en la web en español.
+const conEs = (i18n: any, es?: string | null) => (i18n ? { ...i18n, es: es || '' } : null)
+
 export function djPayload(dj: AdminDJ) {
   return {
     name: dj.name,
@@ -25,8 +29,8 @@ export function djPayload(dj: AdminDJ) {
     spotify_embed: dj.spotify_embed || null,
     genres: dj.genres || [],
     images: dj.images || [],
-    short_bio_i18n: dj.short_bio_i18n || null,
-    bio_i18n: dj.bio_i18n || null,
+    short_bio_i18n: conEs(dj.short_bio_i18n, dj.short_bio),
+    bio_i18n: conEs(dj.bio_i18n, dj.bio),
     socials: dj.socials,
   }
 }
@@ -56,7 +60,14 @@ export function DJForm({ initial, onCancel, onSave, saving }: {
   onSave: (d: AdminDJ) => void
   saving?: boolean
 }) {
-  const [form, setForm] = useState<AdminDJ>({ ...initial, genres: initial.genres || [], images: initial.images || [] })
+  // Se edita el texto que se esta viendo en la web.
+  const [form, setForm] = useState<AdminDJ>({
+    ...initial,
+    short_bio: initial.short_bio_i18n?.es || initial.short_bio,
+    bio: initial.bio_i18n?.es || initial.bio,
+    genres: initial.genres || [],
+    images: initial.images || [],
+  })
   const cover = Array.isArray(form.images) && form.images.length ? form.images[0] : null
 
   return (
