@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { supabaseBrowser } from '@/lib/supabase-browser'
 import { UploadImage } from '@/components/UploadImage'
 import { GenreSelect } from '@/components/GenreSelect'
+import { parseOpenHours } from '@/lib/opening-hours'
 
 export type AdminClub = {
   id?: string
@@ -18,6 +19,26 @@ export type AdminClub = {
   links?: any
   logo_url?: string | null
   featured?: boolean
+  phone?: string | null
+  open_hours?: Record<string, string | string[]> | null
+}
+
+// Claves tal como ya estan guardadas en clubs.open_hours.
+const DIAS = [['lun', 'Lunes'], ['mar', 'Martes'], ['mie', 'Miercoles'], ['jue', 'Jueves'], ['vie', 'Viernes'], ['sab', 'Sabado'], ['dom', 'Domingo']]
+
+const franjas = (v?: string | string[]) => (Array.isArray(v) ? v : (v || '').split(',')).map(f => f.trim()).filter(Boolean)
+
+// La web publica descarta en silencio lo que no entiende: aqui se avisa antes de guardar.
+const horaMal = (v?: string | string[]) => franjas(v).some(f => !parseOpenHours({ lun: f }).length)
+
+function limpiarHorario(horario: AdminClub['open_hours']) {
+  if (!horario) return null
+  const out: Record<string, string | string[]> = {}
+  for (const [dia, valor] of Object.entries(horario)) {
+    const f = franjas(valor)
+    if (f.length) out[dia] = f.length === 1 ? f[0] : f
+  }
+  return Object.keys(out).length ? out : null
 }
 
 // Devuelve el mensaje de error, o null si fue bien.
@@ -64,6 +85,31 @@ export function ClubForm({ initial, onCancel, onSave, saving }: {
           <label className="block text-sm">Direccion</label>
           <input value={form.address || ''} onChange={e=>setForm({ ...form, address: e.target.value })} className="w-full bg-transparent border border-white/10 rounded-xl p-2" />
         </div>
+        <div className="md:col-span-2">
+          <label className="block text-sm">Telefono publico (se muestra en la ficha)</label>
+          <input type="tel" value={form.phone || ''} onChange={e=>setForm({ ...form, phone: e.target.value })} placeholder="+34 971 000 000" className="w-full bg-transparent border border-white/10 rounded-xl p-2" />
+        </div>
+        <fieldset className="md:col-span-2">
+          <legend className="text-sm">Horario (ej. 23:00-06:00; dos franjas separadas por coma; vacio = cerrado o sin dato)</legend>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-1">
+            {DIAS.map(([dia, nombre]) => {
+              const valor = form.open_hours?.[dia]
+              const mal = horaMal(valor)
+              return (
+                <label key={dia} className="block text-xs text-white/60">
+                  {nombre}
+                  <input
+                    value={Array.isArray(valor) ? valor.join(', ') : valor || ''}
+                    onChange={e=>setForm({ ...form, open_hours: { ...(form.open_hours || {}), [dia]: e.target.value } })}
+                    aria-invalid={mal}
+                    className={`w-full bg-transparent border rounded-xl p-2 text-sm text-white ${mal ? 'border-red-400' : 'border-white/10'}`}
+                  />
+                  {mal && <span className="text-red-300">Formato HH:MM-HH:MM</span>}
+                </label>
+              )
+            })}
+          </div>
+        </fieldset>
         <div className="md:col-span-2">
           <label className="block text-sm">Link de referido</label>
           <input value={form.referral_link || ''} onChange={e=>setForm({ ...form, referral_link: e.target.value })} className="w-full bg-transparent border border-white/10 rounded-xl p-2" />
@@ -138,8 +184,8 @@ export function ClubForm({ initial, onCancel, onSave, saving }: {
         <button
           className="btn btn-primary"
           type="button"
-          disabled={saving}
-          onClick={()=>onSave({ ...form, images: image ? [image] : [], logo_url: logo })}
+          disabled={saving || Object.values(form.open_hours || {}).some(horaMal)}
+          onClick={()=>onSave({ ...form, images: image ? [image] : [], logo_url: logo, phone: form.phone?.trim() || null, open_hours: limpiarHorario(form.open_hours) })}
         >
           {saving ? 'Guardando...' : 'Guardar'}
         </button>
