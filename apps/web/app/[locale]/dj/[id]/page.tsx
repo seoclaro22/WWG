@@ -1,7 +1,7 @@
 import { Link, localizedPath } from '@/lib/navigation'
 import { SafeImage } from '@/components/SafeImage'
-import { fetchDj, fetchDjEvents, fetchSimilarDjs } from '@/lib/db'
-import { djPath, eventPath } from '@/lib/hrefs'
+import { fetchDj, fetchDjEvents, fetchDjVenues, fetchSimilarDjs } from '@/lib/db'
+import { clubPath, djPath, eventPath } from '@/lib/hrefs'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { QuickEdit } from '@/components/admin/QuickEdit'
 import { FavoriteButton } from '@/components/FavoriteButton'
@@ -110,6 +110,7 @@ export default async function DjProfile({ params }: { params: { locale: string; 
   // y con el tope en 10 esa cifra seria falsa para los DJs mas programados.
   const proximas = await fetchDjEvents((dj as any).id, 30)
   const events = proximas.slice(0, 10)
+  const venues = await fetchDjVenues((dj as any).id)
   const similar = await fetchSimilarDjs((dj as any).id, (dj as any).genres || [], 1)
   const sec = secciones(params.locale)
   const images: string[] = Array.isArray((dj as any).images) ? (dj as any).images : []
@@ -287,6 +288,31 @@ export default async function DjProfile({ params }: { params: { locale: string; 
             </div>
           )}
         </div>
+
+        {/* Donde ha actuado */}
+        {venues.length > 0 && (
+          <div>
+            <h2 className="text-xs text-white/40 uppercase tracking-widest font-semibold mb-3">{sec.djVenues((dj as any).name)}</h2>
+            <ul className="space-y-2">
+              {venues.map((v) => (
+                <li key={v.id}>
+                  <Link
+                    href={clubPath(v)}
+                    className="block p-3 rounded-2xl bg-white/5 border border-white/8 hover:bg-white/8 hover:border-[#d8af3a]/30 transition-all group"
+                  >
+                    <p className="text-sm font-medium text-white leading-tight group-hover:text-[#d8af3a] transition-colors">
+                      {v.name}{v.zone && ` · ${v.zone}`}
+                    </p>
+                    <p className="text-xs text-white/50 mt-0.5">
+                      {sec.djSesiones(v.sessions, `${v.lastEvent}, `)}
+                      <LDate value={v.lastAt} timeZone="UTC" options={{ day: 'numeric', month: 'short', year: 'numeric' }} />
+                    </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {/* Similar DJs */}
         {similar && similar.length > 0 && (

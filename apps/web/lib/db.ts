@@ -812,6 +812,52 @@ export async function fetchDjEvents(djId: string, limit = 10) {
   }
 }
 
+export type DjVenue = {
+  id: string; slug: string | null; name: string; zone: string | null
+  sessions: number; lastAt: string; lastEvent: string
+}
+
+// Clubs donde ya ha actuado un DJ, segun nuestra agenda. Las sesiones se
+// cuentan por fecha: hay fiestas cargadas dos veces el mismo dia.
+const readDjVenues = cachedRead('db-dj-venues', async ({ djId }: { djId: string }): Promise<DjVenue[]> => {
+  const sb = getSupabaseClient()
+  const cutoff = stillOnCutoffIso(wallNowMs())
+  const idsRes = await sb.from('event_djs').select('event_id').eq('dj_id', djId)
+  if (idsRes.error) throw idsRes.error
+  const ids = (idsRes.data || []).map((r: any) => r.event_id)
+  if (!ids.length) return []
+  const { data, error } = await sb
+    .from('events_public')
+    .select('name,start_at,club_id,club_slug,club_name,zone')
+    .in('id', ids)
+    .not('club_id', 'is', null)
+    .or(`end_at.lt.${cutoff},and(end_at.is.null,start_at.lt.${cutoff})`)
+    .eq('status', 'published')
+    .order('start_at', { ascending: false })
+  if (error) throw error
+  const venues = new Map<string, DjVenue & { days: Set<string> }>()
+  for (const e of (data || []) as any[]) {
+    if (!e.club_name) continue
+    const day = String(e.start_at).slice(0, 10)
+    const v = venues.get(e.club_id)
+    if (v) v.days.add(day)
+    else venues.set(e.club_id, {
+      id: e.club_id, slug: e.club_slug, name: e.club_name, zone: e.zone,
+      sessions: 0, lastAt: e.start_at, lastEvent: e.name, days: new Set([day]),
+    })
+  }
+  return Array.from(venues.values()).map(({ days, ...v }) => ({ ...v, sessions: days.size }))
+})
+
+export async function fetchDjVenues(djId: string) {
+  try {
+    return await readDjVenues({ djId })
+  } catch (error) {
+    console.error('fetchDjVenues error', error)
+    return [] as DjVenue[]
+  }
+}
+
 // Ids de los DJ con al menos una sesion anunciada.
 //
 // Va en dos consultas para todo el catalogo, no una por DJ: quien pregunta

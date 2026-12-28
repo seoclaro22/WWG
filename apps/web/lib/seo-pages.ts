@@ -1310,7 +1310,8 @@ export function dateTag(locale: string) {
 type Seccion = (nombre: string) => string
 const SECCIONES: Record<string, {
   clubAgenda: Seccion; clubDireccion: Seccion; clubFotos: Seccion; clubHorario: Seccion
-  djAgenda: Seccion; djSimilares: Seccion; djEscuchar: Seccion
+  djAgenda: Seccion; djSimilares: Seccion; djEscuchar: Seccion; djVenues: Seccion
+  djSesiones: (n: number, fecha: string) => string
   eventoLineup: Seccion; eventoMasDelClub: Seccion; eventoRelacionados: Seccion
 }> = {
   es: {
@@ -1321,6 +1322,8 @@ const SECCIONES: Record<string, {
     djAgenda: (n) => `Próximas sesiones de ${n}`,
     djSimilares: (n) => `DJs parecidos a ${n}`,
     djEscuchar: (n) => `Escucha a ${n}`,
+    djVenues: (n) => `Dónde ha actuado ${n}`,
+    djSesiones: (n, fecha) => `${n} ${n === 1 ? 'sesión' : 'sesiones'} · última: ${fecha}`,
     eventoLineup: (n) => `Line-up de ${n}`,
     eventoMasDelClub: (n) => `Más en ${n}`,
     eventoRelacionados: () => 'Otras fiestas que te pueden encajar',
@@ -1333,6 +1336,8 @@ const SECCIONES: Record<string, {
     djAgenda: (n) => `Upcoming ${n} sets`,
     djSimilares: (n) => `DJs similar to ${n}`,
     djEscuchar: (n) => `Listen to ${n}`,
+    djVenues: (n) => `Where ${n} has played`,
+    djSesiones: (n, fecha) => `${n} ${n === 1 ? 'set' : 'sets'} · latest: ${fecha}`,
     eventoLineup: (n) => `${n} line-up`,
     eventoMasDelClub: (n) => `More at ${n}`,
     eventoRelacionados: () => 'Other parties you might like',
@@ -1345,6 +1350,8 @@ const SECCIONES: Record<string, {
     djAgenda: (n) => `Kommende Sets von ${n}`,
     djSimilares: (n) => `DJs ähnlich wie ${n}`,
     djEscuchar: (n) => `${n} anhören`,
+    djVenues: (n) => `Wo ${n} aufgetreten ist`,
+    djSesiones: (n, fecha) => `${n} ${n === 1 ? 'Set' : 'Sets'} · zuletzt: ${fecha}`,
     eventoLineup: (n) => `Line-up von ${n}`,
     eventoMasDelClub: (n) => `Mehr im ${n}`,
     eventoRelacionados: () => 'Andere Partys, die dir gefallen könnten',

@@ -14,6 +14,7 @@ export type AdminDJ = {
   images?: any
   short_bio_i18n?: any
   bio_i18n?: any
+  socials?: any
 }
 
 export function djPayload(dj: AdminDJ) {
@@ -26,6 +27,7 @@ export function djPayload(dj: AdminDJ) {
     images: dj.images || [],
     short_bio_i18n: dj.short_bio_i18n || null,
     bio_i18n: dj.bio_i18n || null,
+    socials: dj.socials,
   }
 }
 
@@ -108,6 +110,18 @@ export function DJForm({ initial, onCancel, onSave, saving }: {
             <textarea value={(form.bio_i18n?.de) || ''} onChange={e=>setForm({ ...form, bio_i18n: { ...(form.bio_i18n||{}), de: e.target.value } })} className="w-full bg-transparent border border-white/10 rounded-xl p-2" rows={4} />
           </div>
         </div>
+        {['instagram', 'soundcloud'].map((red) => (
+          <label key={red} className="block text-sm capitalize">
+            {red}
+            <input
+              type="url"
+              value={form.socials?.[red] || ''}
+              onChange={e=>setForm({ ...form, socials: { ...(form.socials||{}), [red]: e.target.value.trim() } })}
+              className="w-full bg-transparent border border-white/10 rounded-xl p-2"
+              placeholder={`https://${red}.com/...`}
+            />
+          </label>
+        ))}
         <div className="md:col-span-2">
           <label className="block text-sm">Imagen (portada)</label>
           <UploadImage value={cover || undefined} onChange={(url)=>{ if (url) setForm({ ...form, images: [url] }); else setForm({ ...form, images: [] }) }} folder="djs" />

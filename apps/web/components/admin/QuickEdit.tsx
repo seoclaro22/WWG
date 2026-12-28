@@ -71,7 +71,7 @@ export function QuickEdit({ kind, id }: { kind: Kind; id: string }) {
     const table = kind === 'club' ? 'clubs' : 'djs'
     const columns = kind === 'club'
       ? '*'
-      : 'id,name,short_bio,bio,spotify_embed,genres,images,short_bio_i18n,bio_i18n'
+      : 'id,name,short_bio,bio,spotify_embed,genres,images,short_bio_i18n,bio_i18n,socials'
     const { data, error: err } = await s.from(table).select(columns).eq('id', id).maybeSingle()
     if (err || !data) { setError(`No se pudo cargar ${kind === 'club' ? 'el club' : 'el DJ'}.`); return }
     setRow(data)

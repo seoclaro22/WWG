@@ -26,7 +26,7 @@ function DJsManager() {
 
   async function load() {
     const s = sb()
-    let query = s.from('djs').select('id,name,short_bio,bio,spotify_embed,genres,images,short_bio_i18n,bio_i18n').order('name', { ascending: true }).limit(500)
+    let query = s.from('djs').select('id,name,short_bio,bio,spotify_embed,genres,images,short_bio_i18n,bio_i18n,socials').order('name', { ascending: true }).limit(500)
     if (dq) query = query.ilike('name', `%${dq}%`)
     const { data } = await query
     setItems(data || [])
