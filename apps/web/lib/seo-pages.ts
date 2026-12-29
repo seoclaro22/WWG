@@ -30,8 +30,19 @@ export const MIN_EVENTS_GENRE_INDEX = 8
 // sitio entero en septiembre de 2026. Se indexa lo mismo que se lista en /djs
 // (la ficha con foto, ver listableDjs en db.ts) y, ademas, la que tiene
 // sesiones anunciadas. El resto sigue existiendo para quien llega desde el sitio.
+// Fichas reescritas a mano con fuentes (tandas de diciembre de 2026): se
+// ofrecen a Google aunque no tengan fecha. Anadir aqui cada tanda nueva.
+const DJ_MEJORADOS = new Set([
+  'kiko-navarro', 'markus-schulz', 'miss-monique', 'bob-sinclar', 'roger-sanchez',
+  'jamie-jones', 'dixon', 'danny-howard', 'purple-disco-machine', 'claptone',
+  'the-martinez-brothers', 'robin-schulz', 'duke-dumont', 'jonas-blue', 'dj-snake',
+  'major-lazer', 'alle-farben', 'the-magician', 'joel-corry', 'dj-ez',
+  'farruko', 'jason-derulo', 'reinier-zonneveld', 'patrick-topping', 'whomadewho',
+  'james-hype', 'morten', 'hannah-laing', 'sebastien-leger', 'guy-mantzur',
+])
+
 export function djIsIndexable(
-  dj: { images?: unknown } | null | undefined,
+  dj: { slug?: string | null; images?: unknown } | null | undefined,
   upcomingEvents: number,
 ) {
   // Solo con sesiones anunciadas. Antes bastaba con tener foto, y asi
@@ -41,7 +52,7 @@ export function djIsIndexable(
   // volumen de fichas flojas es lo que mas pesa en ella. La ficha sigue
   // existiendo y enlazada; vuelve a ofrecerse en cuanto tenga una fecha.
   if (!dj) return false
-  return upcomingEvents > 0
+  return upcomingEvents > 0 || Boolean(dj.slug && DJ_MEJORADOS.has(dj.slug))
 }
 
 // Fichas de club que no superan una verificacion externa (noviembre de 2026):
