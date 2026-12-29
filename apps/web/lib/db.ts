@@ -4,6 +4,7 @@ import { cachedRead, dedupedRead } from '@/lib/query-cache'
 import { DAY_MS, isStillOn, wallNowMs } from '@/lib/event-night'
 import type { EventPublic, Club } from './types'
 import { genreSlug } from '@/lib/hrefs'
+import { djRevisado } from '@/lib/seo-pages'
 
 // Columnas que necesita un LISTADO de eventos.
 //
@@ -992,9 +993,9 @@ const readSimilarDjPool = dedupedRead(async ({ currentId, genres }: { currentId:
     // overlap returns rows that share any of the provided genres
     q = (q as any).overlaps('genres', genres)
   }
-  const { data, error } = await q.limit(40)
+  const { data, error } = await q.limit(1000)
   if (error) throw error
-  let pool = listableDjs(data as any[]).slice(0, 10)
+  let pool = listableDjs(data as any[])
   if (!pool.length) {
     // fallback: any other DJs
     const { data: anyDjs } = await sb.from('djs').select('id,slug,name,genres,images').neq('id', currentId).limit(40)
@@ -1014,5 +1015,7 @@ export async function fetchSimilarDjs(currentId: string, genres: string[] | null
   }
   // pick up to max randomly
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]] }
+  // las revisadas primero: son las que se ofrecen a Google
+  pool.sort((a, b) => Number(djRevisado(b.slug)) - Number(djRevisado(a.slug)))
   return pool.slice(0, Math.max(0, max))
 }

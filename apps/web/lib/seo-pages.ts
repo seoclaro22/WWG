@@ -39,7 +39,20 @@ const DJ_MEJORADOS = new Set([
   'major-lazer', 'alle-farben', 'the-magician', 'joel-corry', 'dj-ez',
   'farruko', 'jason-derulo', 'reinier-zonneveld', 'patrick-topping', 'whomadewho',
   'james-hype', 'morten', 'hannah-laing', 'sebastien-leger', 'guy-mantzur',
+  'danny-romero', 'bunt', 'dj-luian', 'darell', 'dennis-cruz', 'themba', 'gente-de-zona', 'gims', 'henry-mendez',
+  'jose-de-rico', 'lyanno', 'shimza', 'tyga', 'jory-boy', 'almighty', 'gue', 'luar-la-l', 'mambolosco', 'saiko',
+  'walshy-fire', 'kybba', 'la-pantera', 'sayf', 'alexis-fido', 'emis-killa', 'henry-saiz', 'mr-belt-wezol',
+  'tripolism', 'andhim', 'jaytech', 'kaz-james', 'regal', 'coyu', 'dombresky', 'wade', 'waff', 'moblack',
+  'mason-collective', 'bontan', 'riordan', 'east-end-dubs', 'alex-wann', 'aj-christou', 'estella-boersma',
+  'fernanda-martins', 'luca-agnelli', 'antdot', 'arodes', 'josh-baker', 'marten-lou', 'maxi-meraki', 'meera',
+  'les-castizos', 'morgan-seatree', 'cristian-marchi', 'marsal-ventura', 'juanjo-martin', 'fumaratto',
+  'bastian-bux', 'notre-dame', 'joella-jackson', 'noel-holler', 'aaron-sevilla', 'yamil', 'marsolo',
+  'tony-guerra', 'future-666',
 ])
+
+// Las redes solo se ensenan en las fichas revisadas: en el import antiguo,
+// muchas cuentas eran de otra persona o no existian.
+export const djRevisado = (slug?: string | null) => Boolean(slug && DJ_MEJORADOS.has(slug))
 
 export function djIsIndexable(
   dj: { slug?: string | null; images?: unknown } | null | undefined,
@@ -52,7 +65,7 @@ export function djIsIndexable(
   // volumen de fichas flojas es lo que mas pesa en ella. La ficha sigue
   // existiendo y enlazada; vuelve a ofrecerse en cuanto tenga una fecha.
   if (!dj) return false
-  return upcomingEvents > 0 || Boolean(dj.slug && DJ_MEJORADOS.has(dj.slug))
+  return upcomingEvents > 0 || djRevisado(dj.slug)
 }
 
 // Fichas de club que no superan una verificacion externa (noviembre de 2026):

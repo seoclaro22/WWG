@@ -12,7 +12,7 @@ import { ShareSheet } from '@/components/ShareSheet'
 import { ClubDescriptionExpand } from '@/components/ClubDescriptionExpand'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { buildAlternates, listMeta } from '@/lib/seo'
-import { djIsIndexable, homeCrumb, djMetaDescription, formatShortDate, secciones, resumenDj, tituloDj, noEncontrado, alts } from '@/lib/seo-pages'
+import { djIsIndexable, djRevisado,homeCrumb, djMetaDescription, formatShortDate, secciones, resumenDj, tituloDj, noEncontrado, alts } from '@/lib/seo-pages'
 import { AnswerBlock } from '@/components/AnswerBlock'
 import { limpiarFicha, limpiarI18n, resumenFicha } from '@/lib/limpiar-ficha'
 import { VerifiedBadge } from '@/components/VerifiedBadge'
@@ -111,7 +111,7 @@ export default async function DjProfile({ params }: { params: { locale: string; 
   const proximas = await fetchDjEvents((dj as any).id, 30)
   const events = proximas.slice(0, 10)
   const venues = await fetchDjVenues((dj as any).id)
-  const similar = await fetchSimilarDjs((dj as any).id, (dj as any).genres || [], 1)
+  const similar = await fetchSimilarDjs((dj as any).id, (dj as any).genres || [], 6)
   const sec = secciones(params.locale)
   const images: string[] = Array.isArray((dj as any).images) ? (dj as any).images : []
   const heroImg = images[0] || null
@@ -121,9 +121,11 @@ export default async function DjProfile({ params }: { params: { locale: string; 
   const bioI18n = (dj as any).bio_i18n || null
   // Solo enlaces reales: filtra huecos vacios que a veces quedan en el json
   // tras editar el perfil (una red borrada deja la clave con valor '').
-  const socialLinks: string[] = Object.values((dj as any).socials || {}).filter(
-    (v): v is string => typeof v === 'string' && v.length > 0
-  )
+  const socials = djRevisado((dj as any).slug) ? (dj as any).socials || {} : {}
+  const redes = [['Instagram', socials.instagram], ['SoundCloud', socials.soundcloud]].filter(
+    ([, url]) => typeof url === 'string' && url.startsWith('https://')
+  ) as [string, string][]
+  const socialLinks = redes.map(([, url]) => url)
 
   const resumen = resumenDj({
     nombre: (dj as any).name,
@@ -212,6 +214,23 @@ export default async function DjProfile({ params }: { params: { locale: string; 
               >
                 {g}
               </span>
+            ))}
+          </div>
+        )}
+
+        {/* Redes oficiales */}
+        {redes.length > 0 && (
+          <div className="flex gap-2 flex-wrap">
+            {redes.map(([red, url]) => (
+              <a
+                key={red}
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                className="px-4 py-2 rounded-xl bg-white/8 border border-white/10 text-white/80 text-sm font-medium hover:bg-white/12 hover:text-white transition-colors"
+              >
+                {red}
+              </a>
             ))}
           </div>
         )}
@@ -320,20 +339,25 @@ export default async function DjProfile({ params }: { params: { locale: string; 
             <div className="border-t border-white/8" />
             <div>
               <h2 className="text-xs text-white/40 uppercase tracking-widest font-semibold mb-3">{sec.djSimilares((dj as any).name)}</h2>
-              <Link
-                href={djPath(similar[0] as any)}
-                className="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/8 hover:bg-white/8 hover:border-[#d8af3a]/30 transition-all group"
-              >
-                {(Array.isArray((similar[0] as any).images) && (similar[0] as any).images[0]) ? (
-                  <SafeImage src={(similar[0] as any).images[0]} alt={alt.miniDj((similar[0] as any).name)} width={56} height={56} sizes="56px" className="w-14 h-14 rounded-full object-cover object-top border border-white/10 shrink-0" />
-                ) : (
-                  <div className="w-14 h-14 rounded-full bg-white/8 border border-white/10 shrink-0" />
-                )}
-                <p className="flex-1 font-medium text-white group-hover:text-[#d8af3a] transition-colors">{(similar[0] as any).name}</p>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-white/30 group-hover:text-[#d8af3a] shrink-0 transition-colors">
-                  <path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </Link>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {similar.map((s) => (
+                  <Link
+                    key={(s as any).id}
+                    href={djPath(s as any)}
+                    className="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/8 hover:bg-white/8 hover:border-[#d8af3a]/30 transition-all group"
+                  >
+                    {(Array.isArray((s as any).images) && (s as any).images[0]) ? (
+                      <SafeImage src={(s as any).images[0]} alt={alt.miniDj((s as any).name)} width={56} height={56} sizes="56px" className="w-14 h-14 rounded-full object-cover object-top border border-white/10 shrink-0" />
+                    ) : (
+                      <div className="w-14 h-14 rounded-full bg-white/8 border border-white/10 shrink-0" />
+                    )}
+                    <p className="flex-1 font-medium text-white group-hover:text-[#d8af3a] transition-colors">{(s as any).name}</p>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-white/30 group-hover:text-[#d8af3a] shrink-0 transition-colors">
+                      <path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </Link>
+                ))}
+              </div>
             </div>
           </>
         )}
