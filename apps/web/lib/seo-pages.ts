@@ -48,6 +48,16 @@ const DJ_MEJORADOS = new Set([
   'les-castizos', 'morgan-seatree', 'cristian-marchi', 'marsal-ventura', 'juanjo-martin', 'fumaratto',
   'bastian-bux', 'notre-dame', 'joella-jackson', 'noel-holler', 'aaron-sevilla', 'yamil', 'marsolo',
   'tony-guerra', 'future-666',
+  'albert-marzinotto', 'grossomoddo', 'easttown', 'freenzy', 'juany-bravo', 'juseph',
+  'noriel', 'pirlo-420', 'uberkikz-9dc9a5', 'lunnas', 'luxi-villar', 'avis-vox',
+  'cristina-tosio', 'franz-colmer', 'multunes', 'sara-de-araujo', 'hixel', 'sebastian-gamboa',
+  'pipo-beatz', 'lauta', 'mai-lawson', 'alisha', 'alicia-hahn', 'juno',
+  'anxhela', 'agostina-spinelli', 'olive-f', 'fran-dc', 'jean-philippe-mole', 'sam-marzi',
+  'perry-martin', 'anthony-godfather', 'el-gato-chp', 'candela-mor', 'hanten', 'danniel-selfmade',
+  'jaime-soeiro', 'alba-dreid', 'sasson', 'aat', 'selin-kaya', 'harvy-valencia',
+  'garabatto', 'alex-martini', 'dimoni', 'javi-torres', 'martin-fredes', 'oscar-romero',
+  'picheo808', 'yapi', 'gius-s', 'esteban-uribe', 'dj-totote', 'manu-sanchez',
+  'eribertho-cruz', 'jesule-fernandez', 'rage-amoretty',
 ])
 
 // Las redes solo se ensenan en las fichas revisadas: en el import antiguo,
