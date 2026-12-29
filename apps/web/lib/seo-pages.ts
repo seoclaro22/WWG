@@ -64,6 +64,15 @@ const DJ_MEJORADOS = new Set([
 // muchas cuentas eran de otra persona o no existian.
 export const djRevisado = (slug?: string | null) => Boolean(slug && DJ_MEJORADOS.has(slug))
 
+// Cantantes, raperos y grupos dados de alta como DJ porque salen en carteles
+// de club: el titulo no debe llamarles DJ.
+const ARTISTAS_NO_DJ = new Set([
+  'alexis-fido', 'almighty', 'darell', 'el-gato-chp', 'emis-killa', 'eribertho-cruz', 'farruko', 'gente-de-zona',
+  'gims', 'gue', 'henry-mendez', 'jason-derulo', 'jesule-fernandez', 'jory-boy', 'juseph', 'la-pantera', 'lauta',
+  'luar-la-l', 'lyanno', 'mambolosco', 'noriel', 'pirlo-420', 'saiko', 'sayf', 'tyga', 'whomadewho', 'yapi',
+])
+export const esDj = (slug?: string | null) => !(slug && ARTISTAS_NO_DJ.has(slug))
+
 export function djIsIndexable(
   dj: { slug?: string | null; images?: unknown } | null | undefined,
   upcomingEvents: number,
@@ -2083,10 +2092,17 @@ const TITULO_DJ: Record<string, (n: string, g: string | null) => string> = {
   de: (n, g) => `${n}: ${g ? `${g} ` : ''}DJ`,
 }
 
+const TITULO_ARTISTA: typeof TITULO_DJ = {
+  es: (n, g) => `${n}: artista${g ? ` de ${g}` : ''}`,
+  en: (n, g) => `${n}: ${g ? `${g} ` : ''}artist`,
+  de: (n, g) => `${n}: ${g ? `${g} ` : ''}Act`,
+}
+
 // Un solo genero a proposito: ver la nota de TITULO_CLUB.
-export function tituloDj(nombre: string, generos: string[], locale: string) {
+export function tituloDj(nombre: string, generos: string[], locale: string, slug?: string | null) {
   const g = generos.length ? generos[0] : null
-  return (TITULO_DJ[locale] || TITULO_DJ[routing.defaultLocale])(nombre, g)
+  const titulos = esDj(slug) ? TITULO_DJ : TITULO_ARTISTA
+  return (titulos[locale] || titulos[routing.defaultLocale])(nombre, g)
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

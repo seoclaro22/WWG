@@ -12,7 +12,7 @@ import { ShareSheet } from '@/components/ShareSheet'
 import { ClubDescriptionExpand } from '@/components/ClubDescriptionExpand'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { buildAlternates, listMeta } from '@/lib/seo'
-import { djIsIndexable, djRevisado,homeCrumb, djMetaDescription, formatShortDate, secciones, resumenDj, tituloDj, noEncontrado, alts } from '@/lib/seo-pages'
+import { djIsIndexable, djRevisado, esDj, homeCrumb, djMetaDescription, formatShortDate, secciones, resumenDj, tituloDj, noEncontrado, alts } from '@/lib/seo-pages'
 import { AnswerBlock } from '@/components/AnswerBlock'
 import { limpiarFicha, limpiarI18n, resumenFicha } from '@/lib/limpiar-ficha'
 import { VerifiedBadge } from '@/components/VerifiedBadge'
@@ -78,7 +78,7 @@ export async function generateMetadata({ params }: { params: { locale: string; i
     bioLocal || `${dj.name}${genres ? ` (${genres})` : ''}: proximas sesiones, musica y perfil en Where We Go.`,
   )
   return {
-    title: tituloDj(dj.name, Array.isArray(dj.genres) ? dj.genres : [], params.locale),
+    title: tituloDj(dj.name, Array.isArray(dj.genres) ? dj.genres : [], params.locale, (dj as any).slug),
     description,
     // Sin sesiones anunciadas ni biografia la ficha es solo el nombre: se
     // sirve a quien llega desde el sitio, pero no se ofrece a Google.
@@ -143,7 +143,7 @@ export default async function DjProfile({ params }: { params: { locale: string; 
     name: (dj as any).name,
     ...(bio ? { description: limpiarFicha(bio).slice(0, 500) } : {}),
     ...(heroImg ? { image: [heroImg] } : {}),
-    jobTitle: 'DJ',
+    jobTitle: esDj((dj as any).slug) ? 'DJ' : 'Musical artist',
     url: `https://wherewego.site${djPath(dj as any)}`,
     ...(socialLinks.length ? { sameAs: socialLinks } : {}),
   }
