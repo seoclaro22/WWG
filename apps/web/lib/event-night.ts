@@ -37,6 +37,26 @@ export function realEndMs(startAt: string, endAt?: string | null): number {
   return new Date(startAt).getUTCHours() < SHIFTED_BEFORE_HOUR ? end + DAY_MS : end
 }
 
+// Hora de pared -> ISO con el desfase real de Madrid ese dia (+01:00 / +02:00).
+function madridIso(wallMs: number): string {
+  // Una hora antes: el desfase se consulta en UTC y Madrid va por delante.
+  const zona = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, timeZoneName: 'longOffset' })
+    .formatToParts(new Date(wallMs - 60 * 60 * 1000))
+    .find((p) => p.type === 'timeZoneName')!.value
+  return new Date(wallMs).toISOString().slice(0, 19) + zona.replace('GMT', '')
+}
+
+// startDate/endDate para schema.org. En crudo, Google leia la hora de pared como
+// UTC (+1 h o +2 h) y las fiestas de madrugada un dia antes de lo real.
+export function schemaDates(startAt: string, endAt?: string | null): { startDate: string; endDate?: string } {
+  const start = new Date(startAt)
+  const shift = start.getUTCHours() < SHIFTED_BEFORE_HOUR ? DAY_MS : 0
+  return {
+    startDate: madridIso(start.getTime() + shift),
+    ...(endAt ? { endDate: madridIso(realEndMs(startAt, endAt)) } : {}),
+  }
+}
+
 export function isStillOn(startAt: string, endAt?: string | null, wallMs: number = wallNowMs()): boolean {
   return realEndMs(startAt, endAt) >= wallMs
 }

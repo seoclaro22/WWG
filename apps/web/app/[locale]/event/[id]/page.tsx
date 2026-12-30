@@ -14,6 +14,7 @@ import { ClubDescriptionExpand } from '@/components/ClubDescriptionExpand'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { buildAlternates } from '@/lib/seo'
 import { homeCrumb, dateTag, formatShortDate, formatEventDate, secciones, resumenEvento, eventMetaDescription, eventContentSummary, noEncontrado, alts } from '@/lib/seo-pages'
+import { isStillOn, schemaDates } from '@/lib/event-night'
 import { AnswerBlock } from '@/components/AnswerBlock'
 import { QuickEdit } from '@/components/admin/QuickEdit'
 
@@ -87,10 +88,7 @@ export async function generateMetadata({ params }: { params: { locale: string; i
   // debe seguir resolviendo para quien la tenga guardada o compartida. El cron
   // de archivado borra el evento a los 7 dias y a partir de ahi la ficha da 404
   // sola: esto solo cubre esa ventana.
-  const endedAt = e.end_at
-    ? new Date(e.end_at)
-    : new Date(new Date(e.start_at).getTime() + 12 * 60 * 60 * 1000)
-  const hasEnded = endedAt.getTime() < Date.now()
+  const hasEnded = !isStillOn(e.start_at, e.end_at)
 
   return {
     // La fecha va en el titulo porque sin ella las fiestas semanales lo
@@ -193,8 +191,7 @@ export default async function EventDetail({ params }: { params: { locale: string
     '@id': `https://wherewego.site${eventPath(e)}#event`,
     url: `https://wherewego.site${eventPath(e)}`,
     name: (e as any).name,
-    startDate: (e as any).start_at,
-    ...((e as any).end_at ? { endDate: (e as any).end_at } : {}),
+    ...schemaDates((e as any).start_at, (e as any).end_at),
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     ...(description ? { description: description.slice(0, 500) } : {}),

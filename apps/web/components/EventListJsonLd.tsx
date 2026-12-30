@@ -1,6 +1,7 @@
 import { fetchLineupsForEvents } from '@/lib/db'
 import { localizedUrl } from '@/lib/seo'
 import { djPath, eventPath } from '@/lib/hrefs'
+import { schemaDates } from '@/lib/event-night'
 
 // ItemList de MusicEvent para las paginas de listado (zona, temporal, genero).
 //
@@ -43,7 +44,7 @@ export async function EventListJsonLd({
         '@type': 'MusicEvent',
         name: e.name,
         url,
-        startDate: e.start_at,
+        ...schemaDates(e.start_at, e.end_at),
         eventStatus: 'https://schema.org/EventScheduled',
         eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
         // La oferta apunta a la ficha, que es donde el usuario continua.
@@ -57,7 +58,6 @@ export async function EventListJsonLd({
         },
         organizer: { '@type': 'Organization', name: 'Where We Go', url: 'https://wherewego.site' },
       }
-      if (e.end_at) event.endDate = e.end_at
       if (images[0]) event.image = images[0]
       if (e.description) event.description = String(e.description).slice(0, 500)
       // Mismo @id y mismo tipo que declara la ficha del DJ: dos tipos
