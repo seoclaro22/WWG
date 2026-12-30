@@ -322,10 +322,6 @@ export default async function DjProfile({ params }: { params: { locale: string; 
                     <p className="text-sm font-medium text-white leading-tight group-hover:text-[#d8af3a] transition-colors">
                       {v.name}{v.zone && ` · ${v.zone}`}
                     </p>
-                    <p className="text-xs text-white/50 mt-0.5">
-                      {sec.djSesiones(v.sessions, `${v.lastEvent}, `)}
-                      <LDate value={v.lastAt} timeZone="UTC" options={{ day: 'numeric', month: 'short', year: 'numeric' }} />
-                    </p>
                   </Link>
                 </li>
               ))}

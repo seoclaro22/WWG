@@ -813,13 +813,10 @@ export async function fetchDjEvents(djId: string, limit = 10) {
   }
 }
 
-export type DjVenue = {
-  id: string; slug: string | null; name: string; zone: string | null
-  sessions: number; lastAt: string; lastEvent: string
-}
+export type DjVenue = { id: string; slug: string | null; name: string; zone: string | null }
 
-// Clubs donde ya ha actuado un DJ, segun nuestra agenda. Las sesiones se
-// cuentan por fecha: hay fiestas cargadas dos veces el mismo dia.
+// Clubs donde ya ha actuado un DJ, segun nuestra agenda. Sin recuento ni
+// fechas: la agenda no recoge todas las fiestas y el dato quedaria corto.
 const readDjVenues = cachedRead('db-dj-venues', async ({ djId }: { djId: string }): Promise<DjVenue[]> => {
   const sb = getSupabaseClient()
   const cutoff = stillOnCutoffIso(wallNowMs())
@@ -829,25 +826,19 @@ const readDjVenues = cachedRead('db-dj-venues', async ({ djId }: { djId: string 
   if (!ids.length) return []
   const { data, error } = await sb
     .from('events_public')
-    .select('name,start_at,club_id,club_slug,club_name,zone')
+    .select('club_id,club_slug,club_name,zone')
     .in('id', ids)
     .not('club_id', 'is', null)
     .or(`end_at.lt.${cutoff},and(end_at.is.null,start_at.lt.${cutoff})`)
     .eq('status', 'published')
     .order('start_at', { ascending: false })
   if (error) throw error
-  const venues = new Map<string, DjVenue & { days: Set<string> }>()
+  const venues = new Map<string, DjVenue>()
   for (const e of (data || []) as any[]) {
-    if (!e.club_name) continue
-    const day = String(e.start_at).slice(0, 10)
-    const v = venues.get(e.club_id)
-    if (v) v.days.add(day)
-    else venues.set(e.club_id, {
-      id: e.club_id, slug: e.club_slug, name: e.club_name, zone: e.zone,
-      sessions: 0, lastAt: e.start_at, lastEvent: e.name, days: new Set([day]),
-    })
+    if (!e.club_name || venues.has(e.club_id)) continue
+    venues.set(e.club_id, { id: e.club_id, slug: e.club_slug, name: e.club_name, zone: e.zone })
   }
-  return Array.from(venues.values()).map(({ days, ...v }) => ({ ...v, sessions: days.size }))
+  return Array.from(venues.values())
 })
 
 export async function fetchDjVenues(djId: string) {
