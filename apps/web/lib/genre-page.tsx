@@ -10,7 +10,7 @@ import { genrePath, genreSegment, zoneGenrePath } from '@/lib/hrefs'
 import { EventCard } from '@/components/EventCard'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { buildAlternatesFor, genreMeta, ogImage } from '@/lib/seo'
-import { MIN_EVENTS_GENRE_INDEX, genreZonesHeading, homeCrumb, formatEventDate, vacios, zoneGenreMeta } from '@/lib/seo-pages'
+import { MIN_EVENTS_GENRE_INDEX, genreZoneIsIndexable, genreZonesHeading, homeCrumb, formatEventDate, vacios, zoneGenreMeta } from '@/lib/seo-pages'
 import { EventListJsonLd } from '@/components/EventListJsonLd'
 
 type Params = { locale: string; name: string }
@@ -69,7 +69,7 @@ export async function renderGenrePage(params: Params, expectedSegment: string) {
   const vacio = vacios(params.locale)
   // Mismo umbral que el resto del sitio: no se enlaza un cruce zona x genero
   // que se serviria noindex al otro lado.
-  const zonasConAgenda = zonas.filter((z) => z.count >= MIN_EVENTS_GENRE_INDEX)
+  const zonasConAgenda = zonas.filter((z) => genreZoneIsIndexable(z.name, name, z.count))
 
   return (
     <div className="relative -mx-4 md:-mx-6 lg:-mx-10 px-4 md:px-6 lg:px-10 py-8 md:py-10 min-h-[100vh] rounded-[28px] border border-[#d8af3a]/10 bg-[#07060a]">

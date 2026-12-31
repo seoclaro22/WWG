@@ -331,9 +331,7 @@ export async function fetchGenreZoneCounts(genre: string) {
   const counts = await Promise.all(
     zones.map(([, name]) => fetchEvents({ zone: name, genre, limit: 500 })),
   )
-  return zones
-    .map(([slug, name], i) => ({ slug, name, count: counts[i].length }))
-    .filter((z) => z.count > 0)
+  return zones.map(([slug, name], i) => ({ slug, name, count: counts[i].length }))
 }
 
 // Si el genero existe de verdad en los datos.

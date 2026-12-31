@@ -8,7 +8,7 @@ import { routing } from '@/i18n/routing'
 import { buildAlternates, ogImage } from '@/lib/seo'
 import { dictionaries } from '@/lib/dictionaries'
 import {
-  MIN_EVENTS_GENRE_INDEX, WHEN_KEYS, zoneIsIndexable, formatEventDate, relatedLinksLabels, whenMeta, whenSlug,
+  indexableGenres, WHEN_KEYS, zoneIsIndexable, formatEventDate, relatedLinksLabels, whenMeta, whenSlug,
   zoneFaq, zoneFaqHeading, zoneMeta, zoneGuide, zoneGuideHeadings,
 } from '@/lib/seo-pages'
 import { EventListJsonLd } from '@/components/EventListJsonLd'
@@ -62,13 +62,10 @@ export default async function ZonePage({ params }: { params: { locale: string; z
   const labels = relatedLinksLabels(params.locale)
   const dict = dictionaries[params.locale] || dictionaries[routing.defaultLocale]
 
-  // Solo se enlazan los generos con agenda real en esta zona: son exactamente
+  // Solo se enlazan los generos con agenda real o guia propia: son exactamente
   // los mismos que se indexan, asi no mandamos ni al usuario ni a Google a
   // paginas vacias.
-  const genres = Array.from(genreCounts.entries())
-    .filter(([, n]) => n >= MIN_EVENTS_GENRE_INDEX)
-    .sort((a, b) => b[1] - a[1])
-    .map(([g]) => g)
+  const genres = indexableGenres(zoneName, genreCounts)
 
   return (
     <div className="relative -mx-4 md:-mx-6 lg:-mx-10 px-4 md:px-6 lg:px-10 py-8 md:py-10 min-h-[100vh] rounded-[28px] border border-[#d8af3a]/10 bg-[#07060a]">

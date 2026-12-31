@@ -1228,54 +1228,149 @@ export function zoneGuide(zone: string, locale: string): ZoneGuide | undefined {
 // clubs etiquetados Techno), pero nada de contenido fijo que sostuviera la
 // URL fuera de temporada o le diera a Google algo mas que un listado.
 export type GenreZoneGuide = {
+  titulo: string
+  descripcion: string
   intro: string
   salas: { titulo: string; texto: string; slug: string }[]
+  estilos: string
+  djs: { nombre: string; texto: string; slug: string }[]
   temporada: string
   precio: string
+  transporte: string
   consejos: string
+  faqs: { q: string; a: string }[]
+  fuentes: string
 }
 
 const GENRE_ZONE_GUIDES: Record<string, Record<string, Record<string, GenreZoneGuide>>> = {
   Mallorca: {
     Techno: {
       es: {
-        intro: 'Mallorca tiene una escena de techno propia, separada de los macroclubs turísticos de Magaluf. Junto a Amok, la sala de referencia de los últimos años, hay un circuito de salas de 200 a 400 personas en Palma con sesiones semanales de techno y tech house todo el año, no solo en temporada alta.',
+        titulo: 'Techno en Mallorca: clubs, fiestas y DJs',
+        descripcion: 'Dónde escuchar techno en Mallorca: Overclub, Selva, Wave, Amok y más. Qué suena en cada sala, precios, temporada y cómo volver. Guía y agenda de fiestas.',
+        intro: 'El techno de Mallorca no está en la playa, sino en los polígonos de Palma. Overclub, en Son Rossinyol, y Selva Club, en Son Castelló, son las dos salas con más techno duro. Wave Club, en Can Valero, tira al progressive y al techno melódico. Fuera de la ciudad, cerca del aeropuerto, Amok lo mezcla con house y afro house. Son clubs a los que se va por el cartel, y varios siguen abiertos cuando Magaluf baja la persiana.',
         salas: [
-          { titulo: 'Amok', slug: 'amok-mallorca', texto: 'La sala de techno y house más relevante de la isla, cerca del aeropuerto en Playa de Palma. Programa sesiones de viernes a sábado (00:00-06:00) con nombres del circuito europeo, y los domingos monta la Tribu Sunset Party en su terraza.' },
-          { titulo: 'BCM Mallorca', slug: 'bcm-mallorca', texto: 'El macroclub de Magaluf, el más grande y con más producción de la isla. No es una sala de techno en sí, pero sus noches de temporada alta traen a DJs internacionales de la escena (Hannah Laing entre los carteles de 2026).' },
-          { titulo: 'Wave Club', slug: 'wave-club', texto: 'Sala de Ponent, en Palma, con programación semanal de techno y tech house dentro del circuito de clubs más pequeños y menos turísticos de la ciudad.' },
-          { titulo: 'Selva Club', slug: 'selva-club', texto: 'Otra de las salas de referencia del circuito underground palmesano, con sesiones de techno regulares fuera del radar de las guías turísticas.' },
+          { titulo: 'Overclub', slug: 'overclub', texto: 'La sala que más techno programa en nuestra agenda. Nave para unas mil personas en Son Rossinyol, abierta a finales de 2025. Viernes y sábados llegan promotoras como VANNDAL, DISORDER o HOSTAGE, con techno, hardgroove y hard techno. Ojo: el jueves es noche de reguetón.' },
+          { titulo: 'Selva Club', slug: 'selva-club', texto: 'Pequeño, oscuro y con sonido Funktion-One, en Son Castelló. Nació como club para socios. Dark Room y Push Gathering son sus series más duras; Under Pressure se mueve entre el techno y el hardgroove. También tiene noches de house y tech house, así que mira cuál toca.' },
+          { titulo: 'Wave Club', slug: 'wave-club', texto: 'Unas 500 personas en Can Valero. Es la casa de R33, promotora nacida en 2017 en Es Jonquet: progressive, techno melódico y house de sesión larga. También acoge noches de techno clásico, con nombres como Oscar Mulero en cartel.' },
+          { titulo: 'Amok', slug: 'amok-mallorca', texto: "Un complejo de 30.000 metros cuadrados en S'Aranjassa, a unos 3 km del aeropuerto, con terraza y sala interior. Lo suyo es sobre todo house, tech house y afro house, pero también ha tenido a Ben Klock y una noche del sello Drumcode." },
+          { titulo: 'Es Gremi', slug: 'es-gremi', texto: 'Centro musical con tres salas en Son Castelló. La Sala Zero, de 350 plazas y renovada en noviembre de 2025, es donde encaja Fast & Fresh, la fiesta local de techno rápido y trance.' },
+          { titulo: 'Es Molí Club', slug: 'esmoli-club', texto: 'Un molino de 1860 junto a Santa Catalina, con paredes de piedra y sitio para unas 150 personas. House y techno, a menudo en vinilo y con DJs de la isla. Abre por sesiones sueltas: confirma la fecha antes de ir.' },
+          { titulo: 'BCM Mallorca', slug: 'bcm-mallorca', texto: 'La gran discoteca de Magaluf. No es una sala de techno, aunque en verano cae alguna noche del género, como la de Hannah Laing. Si te alojas allí y no quieres ir a Palma, es la opción.' },
         ],
-        temporada: 'Amok programa techno y house los siete días de la semana durante buena parte del año, así que no depende solo del verano. BCM y el resto de macroclubs de Magaluf sí son estacionales: abren de abril/mayo a octubre y cierran por completo en invierno. Julio y agosto concentran los carteles más fuertes, pero también las entradas más caras y las salas más llenas.',
-        precio: 'La entrada estándar en Amok ronda entre 15 y 35 €, más barata cuanto antes se compre (early bird). En el resto de salas de techno de Palma, fuera del circuito de macroclubs, lo habitual es un rango de 10 a 20 €. El ambiente arranca tarde: la hora punta real está entre las 2:00 y las 5:00.',
-        consejos: 'Comprar la entrada con antelación es lo que marca la diferencia de precio, sobre todo en Amok. Si el plan es solo techno y no macroclub turístico, las salas de Ponent (Wave, Selva) dan un ambiente más local que Magaluf. Y como el pico de la noche es de madrugada, llegar antes de las 2:00 significa encontrarse la sala todavía vacía.',
+        estilos: 'Para techno duro, hard techno y schranz, Overclub y las noches Dark Room y Push Gathering de Selva. Para hardgroove, DISORDER en Overclub y Under Pressure en Selva. Para techno melódico y progressive, R33 en Wave. Para techno acelerado con trance, Fast & Fresh en Es Gremi. Para una sesión íntima con vinilo, Es Molí. Y si vas con gente que prefiere el house, Amok es el punto medio.',
+        djs: [
+          { nombre: 'Selin Kaya', slug: 'selin-kaya', texto: 'De sa Pobla y nacida en 2002. Techno, hardgroove e industrial. Habitual en los carteles de Overclub.' },
+          { nombre: 'Dimoni', slug: 'dimoni', texto: 'DJ mallorquín de techno duro, entre 144 y 148 bpm. Cofundador de Fast & Fresh.' },
+          { nombre: 'Reinier Zonneveld', slug: 'reinier-zonneveld', texto: 'Acid techno en directo, con cajas de ritmos y sintetizadores. Fundó el sello Filth on Acid.' },
+          { nombre: 'Estella Boersma', slug: 'estella-boersma', texto: 'Techno y hardgroove desde Berlín, con sello propio, EB-REX.' },
+          { nombre: 'ÜBERKIKZ', slug: 'uberkikz-9dc9a5', texto: 'Proyecto alemán que parte del techno hipnótico y crudo de principios de los 2000, con mucho hardgroove.' },
+          { nombre: 'Miss Monique', slug: 'miss-monique', texto: 'Progressive house y techno melódico. Fundó Siona Records.' },
+        ],
+        temporada: 'Hay techno todo el año, pero no en todas partes. Overclub funciona también en invierno y Selva programa fines de semana fuera de temporada. Amok abre buena parte del año. En Magaluf, la programación fuerte es la de verano. Julio, agosto y septiembre reúnen los nombres internacionales; de octubre a abril mandan las promotoras y los DJs de la isla, con salas más locales.',
+        precio: 'Depende del cartel y de cuándo compres. Como referencia, una noche de R33 en Wave Club en octubre de 2026 iba de 15 € en la primera tanda a 40 € en la última, sin copa, y 50 € con una consumición. En Selva, Google muestra un gasto de 10 a 50 € por persona. La entrada más barata a veces obliga a entrar antes de una hora concreta, así que lee las condiciones.',
+        transporte: "Desde el centro de Palma, Selva queda a 10 o 15 minutos en taxi y Wave a unos 15. Overclub y Es Gremi están también en los polígonos del norte. No son zonas para volver andando. La EMT tiene bus nocturno los viernes, los sábados y las vísperas de festivo, pero revisa línea y horario en su web antes de contar con él. Desde Magaluf o Playa de Palma, calcula ida y vuelta en taxi o coche.",
+        consejos: 'Elige por la promotora y no solo por la sala: en Selva o en Overclub, dos noches seguidas pueden sonar muy distintas. Compra antes, porque las tandas suben. Las puertas suelen abrir hacia medianoche y se cierra entre las 5:30 y las 6:00. En Selva no hay un código de vestimenta estricto; en Amok, evita ropa de playa, chándal y chanclas. La entrada es para mayores de 18: lleva el documento original.',
+        faqs: [
+          { q: '¿Cuál es la mejor discoteca de techno en Mallorca?', a: 'Para techno duro y nombres internacionales, Overclub, en Son Rossinyol. Para un club pequeño y underground, Selva Club, en Son Castelló. Para techno melódico y progressive, Wave Club, en Can Valero. Las tres están en Palma.' },
+          { q: '¿Dónde hay hard techno en Mallorca?', a: 'En Overclub, con promotoras como VANNDAL y DISORDER, y en Selva Club, en las noches Dark Room y Push Gathering. Fast & Fresh, en Es Gremi, mezcla techno rápido y trance.' },
+          { q: '¿Hay fiestas de techno en Mallorca en invierno?', a: 'Sí. Overclub funciona todo el año y Selva Club programa también en enero. Hay menos fechas que en verano y casi todas son en viernes o sábado.' },
+          { q: '¿Hay techno en Magaluf?', a: 'Poco. BCM trae alguna noche de techno en verano, pero la escena está en Palma, a unos 15 km. Overclub, Selva y Wave son las salas a las que ir.' },
+          { q: '¿Cuánto cuesta una fiesta de techno en Mallorca?', a: 'La entrada anticipada de una noche de club puede empezar en unos 15 € y subir hasta 40 € en la última tanda. Los precios cambian con cada cartel.' },
+          { q: '¿A qué hora empiezan las fiestas de techno en Palma?', a: 'La mayoría abre entre las 23:45 y las 00:00 y cierra entre las 5:30 y las 6:00. Las citas al aire libre empiezan por la tarde.' },
+        ],
+        fuentes: 'Guía revisada en diciembre de 2026. Fuentes: mallorca.com, Mixmag, Xceed, Planomato, seemallorca.com, web de Es Gremi y agenda de Where We Go.',
       },
       en: {
-        intro: "Mallorca has its own techno scene, separate from the touristy megaclubs of Magaluf. Alongside Amok, the island's reference venue of the last few years, there's a circuit of 200-to-400-capacity rooms in Palma running weekly techno and tech house sessions year-round, not just in high season.",
+        titulo: 'Techno in Mallorca: Clubs, Parties and DJs',
+        descripcion: 'Where to hear techno in Mallorca: Overclub, Selva, Wave, Amok and more. What each club plays, prices, season and getting home. Guide plus party listings.',
+        intro: "Mallorca's techno isn't on the beach, it's in Palma's industrial estates. Overclub in Son Rossinyol and Selva Club in Son Castelló are the two rooms with the most hard techno. Wave Club in Can Valero leans towards progressive and melodic techno. Outside the city, near the airport, Amok mixes it with house and afro house. These are clubs people choose for the line-up, and several stay open once Magaluf shuts for the season.",
         salas: [
-          { titulo: 'Amok', slug: 'amok-mallorca', texto: "The island's leading techno and house venue, near the airport in Playa de Palma. Runs Friday-to-Saturday sessions (midnight-6am) with names from the European circuit, plus a Sunday sunset party on its terrace." },
-          { titulo: 'BCM Mallorca', slug: 'bcm-mallorca', texto: "The Magaluf megaclub, the island's biggest and most production-heavy. Not a dedicated techno room, but its high-season nights bring in international names from the scene (Hannah Laing was on the 2026 lineup)." },
-          { titulo: 'Wave Club', slug: 'wave-club', texto: "A room in Palma's Ponent district with a weekly techno and tech house line-up, part of the city's smaller, less touristy club circuit." },
-          { titulo: 'Selva Club', slug: 'selva-club', texto: "Another reference venue on Palma's underground circuit, with regular techno sessions off the tourist-guide radar." },
+          { titulo: 'Overclub', slug: 'overclub', texto: 'The club with the most techno in our listings. A warehouse for around a thousand people in Son Rossinyol, open since late 2025. Fridays and Saturdays go to promoters such as VANNDAL, DISORDER and HOSTAGE, with techno, hardgroove and hard techno. Note that Thursday is reggaeton night.' },
+          { titulo: 'Selva Club', slug: 'selva-club', texto: "Small, dark and running a Funktion-One system, in Son Castelló. It started as a members' club. Dark Room and Push Gathering are its hardest series; Under Pressure sits between techno and hardgroove. It has house and tech house nights too, so check which one is on." },
+          { titulo: 'Wave Club', slug: 'wave-club', texto: 'Around 500 people in Can Valero. Home of R33, a promoter founded in Es Jonquet in 2017: progressive, melodic techno and long-set house. It also hosts classic techno nights, with names like Oscar Mulero on the bill.' },
+          { titulo: 'Amok', slug: 'amok-mallorca', texto: "A 30,000 square metre complex in S'Aranjassa, about 3 km from the airport, with a terrace and an indoor room. It is mostly house, tech house and afro house, but it has also hosted Ben Klock and a night by the Drumcode label." },
+          { titulo: 'Es Gremi', slug: 'es-gremi', texto: 'A music centre with three rooms in Son Castelló. Sala Zero, with 350 places and refurbished in November 2025, suits Fast & Fresh, the local party for fast techno and trance.' },
+          { titulo: 'Es Molí Club', slug: 'esmoli-club', texto: 'A mill from 1860 next to Santa Catalina, with stone walls and space for about 150 people. House and techno, often on vinyl and with island DJs. It opens for one-off sessions, so confirm the date first.' },
+          { titulo: 'BCM Mallorca', slug: 'bcm-mallorca', texto: "Magaluf's big club. It isn't a techno venue, though summer brings the odd techno night, such as Hannah Laing's. If you are staying there and don't want to travel to Palma, this is the option." },
         ],
-        temporada: "Amok books techno and house seven nights a week for most of the year, so it isn't just a summer thing. BCM and the rest of the Magaluf megaclubs are seasonal: they run from April/May to October and close completely over winter. July and August bring the biggest line-ups, but also the highest prices and the most crowded rooms.",
-        precio: 'A standard ticket at Amok runs €15 to €35, cheaper the earlier you buy (early bird). Elsewhere on the Palma techno circuit, outside the megaclub scene, expect €10 to €20. The night starts late: the real peak runs from 2am to 5am.',
-        consejos: "Buying ahead is what makes the price difference, especially at Amok. If the plan is pure techno rather than a touristy megaclub, the Ponent rooms (Wave, Selva) give a more local vibe than Magaluf. And since the peak hits in the small hours, arriving before 2am means the room is still empty.",
+        estilos: "For hard techno and schranz, go to Overclub or to Selva's Dark Room and Push Gathering nights. For hardgroove, DISORDER at Overclub and Under Pressure at Selva. For melodic techno and progressive, R33 at Wave. For fast techno with trance, Fast & Fresh at Es Gremi. For an intimate vinyl session, Es Molí. And if half your group prefers house, Amok is the middle ground.",
+        djs: [
+          { nombre: 'Selin Kaya', slug: 'selin-kaya', texto: 'From sa Pobla, born in 2002. Techno, hardgroove and industrial. A regular on Overclub line-ups.' },
+          { nombre: 'Dimoni', slug: 'dimoni', texto: 'Mallorcan hard techno DJ, playing at 144 to 148 bpm. Co-founder of Fast & Fresh.' },
+          { nombre: 'Reinier Zonneveld', slug: 'reinier-zonneveld', texto: 'Live acid techno with drum machines and synths. Founder of the Filth on Acid label.' },
+          { nombre: 'Estella Boersma', slug: 'estella-boersma', texto: 'Techno and hardgroove from Berlin, with her own label, EB-REX.' },
+          { nombre: 'ÜBERKIKZ', slug: 'uberkikz-9dc9a5', texto: 'A German project rooted in the raw, hypnotic techno of the early 2000s, with plenty of hardgroove.' },
+          { nombre: 'Miss Monique', slug: 'miss-monique', texto: 'Progressive house and melodic techno. Founder of Siona Records.' },
+        ],
+        temporada: "There is techno all year, just not everywhere. Overclub also runs in winter and Selva books weekends out of season. Amok opens for much of the year. In Magaluf, the strong programme is the summer one. July, August and September bring the international names; from October to April it is down to local promoters and DJs, with a more local crowd.",
+        precio: 'It depends on the line-up and when you buy. As a reference, an R33 night at Wave Club in October 2026 went from €15 in the first release to €40 in the last, without a drink, and €50 with one included. For Selva, Google shows a spend of €10 to €50 per person. The cheapest ticket sometimes requires entry before a set time, so read the conditions.',
+        transporte: "From central Palma, Selva is 10 to 15 minutes by taxi and Wave about 15. Overclub and Es Gremi are in the northern industrial estates too. These are not areas to walk home from. The city bus company, EMT, runs night buses on Fridays, Saturdays and the eve of public holidays, but check the line and timetable on its website before relying on one. From Magaluf or Playa de Palma, plan for a taxi or car both ways.",
+        consejos: 'Choose by promoter, not just by club: at Selva or Overclub, two nights in a row can sound very different. Buy ahead, because prices rise with each release. Doors usually open around midnight and clubs close between 5:30 and 6am. Selva has no strict dress code; at Amok, avoid beachwear, sportswear and flip-flops. Entry is for over-18s, so bring your original ID.',
+        faqs: [
+          { q: 'What is the best techno club in Mallorca?', a: 'For hard techno and international names, Overclub in Son Rossinyol. For a small underground club, Selva Club in Son Castelló. For melodic techno and progressive, Wave Club in Can Valero. All three are in Palma.' },
+          { q: 'Where can I find hard techno in Mallorca?', a: 'At Overclub, with promoters such as VANNDAL and DISORDER, and at Selva Club on Dark Room and Push Gathering nights. Fast & Fresh, at Es Gremi, mixes fast techno and trance.' },
+          { q: 'Are there techno parties in Mallorca in winter?', a: 'Yes. Overclub runs all year and Selva Club also has dates in January. There are fewer than in summer, and almost all fall on a Friday or Saturday.' },
+          { q: 'Is there techno in Magaluf?', a: 'Not much. BCM has the odd techno night in summer, but the scene is in Palma, around 15 km away. Overclub, Selva and Wave are the clubs to head for.' },
+          { q: 'How much does a techno party in Mallorca cost?', a: 'Advance tickets for a club night can start at around €15 and rise to €40 in the last release. Prices change with every line-up.' },
+          { q: 'What time do techno parties start in Palma?', a: 'Most open between 11:45pm and midnight and close between 5:30 and 6am. Open-air events start in the afternoon.' },
+        ],
+        fuentes: 'Guide reviewed in December 2026. Sources: mallorca.com, Mixmag, Xceed, Planomato, seemallorca.com, the Es Gremi website and Where We Go listings.',
       },
       de: {
-        intro: 'Mallorca hat eine eigene Techno-Szene, getrennt von den touristischen Megaclubs in Magaluf. Neben Amok, dem wichtigsten Club der letzten Jahre, gibt es in Palma einen Kreis von Locations für 200 bis 400 Gäste mit wöchentlichen Techno- und Tech-House-Sets, das ganze Jahr über, nicht nur in der Hochsaison.',
+        titulo: 'Techno auf Mallorca: Clubs, Partys und DJs',
+        descripcion: 'Wo du auf Mallorca Techno hörst: Overclub, Selva, Wave, Amok und mehr. Was in jedem Club läuft, Preise, Saison und Heimweg. Guide mit Partykalender.',
+        intro: 'Techno spielt auf Mallorca nicht am Strand, sondern in den Gewerbegebieten von Palma. Overclub in Son Rossinyol und Selva Club in Son Castelló sind die beiden Clubs mit dem meisten harten Techno. Wave Club in Can Valero geht eher Richtung Progressive und Melodic Techno. Außerhalb der Stadt, nahe am Flughafen, mischt Amok ihn mit House und Afro House. In diese Clubs geht man wegen des Line-ups, und mehrere bleiben offen, wenn in Magaluf die Saison vorbei ist.',
         salas: [
-          { titulo: 'Amok', slug: 'amok-mallorca', texto: 'Der wichtigste Techno- und House-Club der Insel, nahe dem Flughafen in Playa de Palma. Freitag bis Samstag von Mitternacht bis 6 Uhr mit Namen aus der europäischen Szene, sonntags Sunset Party auf der Terrasse.' },
-          { titulo: 'BCM Mallorca', slug: 'bcm-mallorca', texto: 'Der Megaclub in Magaluf, der größte und produktionsstärkste der Insel. Kein reiner Techno-Club, aber in der Hochsaison holt er internationale Namen der Szene (2026 unter anderem Hannah Laing).' },
-          { titulo: 'Wave Club', slug: 'wave-club', texto: 'Club im Palmaer Stadtteil Ponent mit wöchentlichem Techno- und Tech-House-Programm, Teil der kleineren, weniger touristischen Club-Szene der Stadt.' },
-          { titulo: 'Selva Club', slug: 'selva-club', texto: 'Ein weiterer wichtiger Club der Palmaer Underground-Szene mit regelmäßigen Techno-Sets abseits der Touristenführer.' },
+          { titulo: 'Overclub', slug: 'overclub', texto: 'Der Club mit dem meisten Techno in unserem Kalender. Eine Halle für rund tausend Leute in Son Rossinyol, geöffnet seit Ende 2025. Freitags und samstags übernehmen Veranstalter wie VANNDAL, DISORDER oder HOSTAGE mit Techno, Hardgroove und Hard Techno. Achtung: Donnerstag ist Reggaeton-Abend.' },
+          { titulo: 'Selva Club', slug: 'selva-club', texto: 'Klein, dunkel und mit Funktion-One-Anlage, in Son Castelló. Begonnen hat er als Club für Mitglieder. Dark Room und Push Gathering sind die härtesten Reihen, Under Pressure liegt zwischen Techno und Hardgroove. Es gibt auch House- und Tech-House-Abende, also vorher ins Programm schauen.' },
+          { titulo: 'Wave Club', slug: 'wave-club', texto: 'Rund 500 Leute in Can Valero. Heimat von R33, einem 2017 in Es Jonquet gegründeten Veranstalter: Progressive, Melodic Techno und House in langen Sets. Dazu kommen klassische Techno-Nächte mit Namen wie Oscar Mulero.' },
+          { titulo: 'Amok', slug: 'amok-mallorca', texto: "Ein Komplex mit 30.000 Quadratmetern in S'Aranjassa, etwa 3 km vom Flughafen, mit Terrasse und Innenraum. Hier läuft vor allem House, Tech House und Afro House, aber auch Ben Klock und eine Nacht des Labels Drumcode standen schon auf dem Programm." },
+          { titulo: 'Es Gremi', slug: 'es-gremi', texto: 'Ein Musikzentrum mit drei Sälen in Son Castelló. Die Sala Zero mit 350 Plätzen, im November 2025 renoviert, passt zu Fast & Fresh, der lokalen Party für schnellen Techno und Trance.' },
+          { titulo: 'Es Molí Club', slug: 'esmoli-club', texto: 'Eine Mühle von 1860 bei Santa Catalina, mit Steinwänden und Platz für etwa 150 Leute. House und Techno, oft auf Vinyl und mit DJs von der Insel. Geöffnet wird nur für einzelne Abende, also das Datum vorher prüfen.' },
+          { titulo: 'BCM Mallorca', slug: 'bcm-mallorca', texto: 'Die Großdiskothek von Magaluf. Kein Techno-Club, aber im Sommer gibt es vereinzelt Techno-Nächte, etwa mit Hannah Laing. Wer dort wohnt und nicht nach Palma fahren will, ist hier richtig.' },
         ],
-        temporada: 'Amok bucht Techno und House an sieben Abenden die Woche, fast das ganze Jahr über, unabhängig von der Sommersaison. BCM und die übrigen Megaclubs in Magaluf sind dagegen saisonal: geöffnet von April/Mai bis Oktober, im Winter komplett geschlossen. Juli und August bringen die stärksten Line-ups, aber auch die höchsten Preise und die vollsten Clubs.',
-        precio: 'Der Standardeintritt bei Amok liegt bei 15 bis 35 €, günstiger im Vorverkauf (Early Bird). In den übrigen Techno-Clubs von Palma, außerhalb der Megaclub-Szene, sind 10 bis 20 € üblich. Die Nacht beginnt spät: der eigentliche Höhepunkt liegt zwischen 2 und 5 Uhr.',
-        consejos: 'Der Vorverkauf macht den Preisunterschied aus, vor allem bei Amok. Wer reinen Techno statt eines touristischen Megaclubs sucht, findet in Ponent (Wave, Selva) eine lokalere Atmosphäre als in Magaluf. Und da der Höhepunkt erst in den frühen Morgenstunden kommt, ist der Club vor 2 Uhr noch leer.',
+        estilos: 'Für harten Techno, Hard Techno und Schranz: Overclub sowie die Nächte Dark Room und Push Gathering im Selva. Für Hardgroove: DISORDER im Overclub und Under Pressure im Selva. Für Melodic Techno und Progressive: R33 im Wave. Für schnellen Techno mit Trance: Fast & Fresh im Es Gremi. Für einen intimen Vinyl-Abend: Es Molí. Und wenn ein Teil der Gruppe lieber House hört, ist Amok der Mittelweg.',
+        djs: [
+          { nombre: 'Selin Kaya', slug: 'selin-kaya', texto: 'Aus sa Pobla, Jahrgang 2002. Techno, Hardgroove und Industrial. Regelmäßig im Line-up von Overclub.' },
+          { nombre: 'Dimoni', slug: 'dimoni', texto: 'DJ aus Mallorca für harten Techno zwischen 144 und 148 bpm. Hat Fast & Fresh mitgegründet.' },
+          { nombre: 'Reinier Zonneveld', slug: 'reinier-zonneveld', texto: 'Acid Techno live, mit Drumcomputern und Synthesizern. Gründer des Labels Filth on Acid.' },
+          { nombre: 'Estella Boersma', slug: 'estella-boersma', texto: 'Techno und Hardgroove aus Berlin, mit eigenem Label, EB-REX.' },
+          { nombre: 'ÜBERKIKZ', slug: 'uberkikz-9dc9a5', texto: 'Projekt aus Deutschland, das vom hypnotischen, rohen Techno der frühen 2000er ausgeht, mit viel Hardgroove.' },
+          { nombre: 'Miss Monique', slug: 'miss-monique', texto: 'Progressive House und Melodic Techno. Hat Siona Records gegründet.' },
+        ],
+        temporada: 'Techno gibt es das ganze Jahr, nur nicht überall. Overclub läuft auch im Winter und Selva hat auch außerhalb der Saison Wochenendprogramm. Amok ist einen großen Teil des Jahres geöffnet. In Magaluf liegt der Schwerpunkt im Sommer. Juli, August und September bringen die internationalen Namen, von Oktober bis April prägen Veranstalter und DJs der Insel das Programm, mit mehr einheimischem Publikum.',
+        precio: 'Das hängt vom Line-up und vom Kaufzeitpunkt ab. Als Richtwert: Eine R33-Nacht im Wave Club kostete im Oktober 2026 zwischen 15 € in der ersten und 40 € in der letzten Vorverkaufsstufe, ohne Getränk, und 50 € mit einem Getränk. Für Selva zeigt Google Ausgaben von 10 bis 50 € pro Person. Das günstigste Ticket gilt manchmal nur bis zu einer bestimmten Uhrzeit, also die Bedingungen lesen.',
+        transporte: 'Vom Zentrum in Palma sind es mit dem Taxi 10 bis 15 Minuten zum Selva und etwa 15 zum Wave. Auch Overclub und Es Gremi liegen in den Gewerbegebieten im Norden. Zu Fuß geht man von dort nicht zurück. Die Stadtbusse der EMT fahren freitags, samstags und vor Feiertagen auch nachts, aber Linie und Fahrplan vorher auf der Website prüfen. Ab Magaluf oder Playa de Palma Hin- und Rückweg mit Taxi oder Auto einplanen.',
+        consejos: 'Nach dem Veranstalter auswählen, nicht nur nach dem Club: Im Selva oder Overclub können zwei Nächte hintereinander ganz unterschiedlich klingen. Früh kaufen, denn die Preise steigen mit jeder Stufe. Einlass ist meist gegen Mitternacht, Schluss zwischen 5:30 und 6 Uhr. Selva hat keinen strengen Dresscode, im Amok besser keine Strandkleidung, Sportsachen oder Flip-Flops. Einlass ab 18, also den Originalausweis mitnehmen.',
+        faqs: [
+          { q: 'Welcher ist der beste Techno-Club auf Mallorca?', a: 'Für harten Techno und internationale Namen Overclub in Son Rossinyol. Für einen kleinen Underground-Club Selva Club in Son Castelló. Für Melodic Techno und Progressive Wave Club in Can Valero. Alle drei liegen in Palma.' },
+          { q: 'Wo gibt es Hard Techno auf Mallorca?', a: 'Im Overclub mit Veranstaltern wie VANNDAL und DISORDER und im Selva Club bei Dark Room und Push Gathering. Fast & Fresh im Es Gremi mischt schnellen Techno und Trance.' },
+          { q: 'Gibt es auf Mallorca auch im Winter Techno-Partys?', a: 'Ja. Overclub ist das ganze Jahr in Betrieb und Selva Club hat auch im Januar Termine. Es sind weniger als im Sommer, fast alle an einem Freitag oder Samstag.' },
+          { q: 'Gibt es Techno in Magaluf?', a: 'Wenig. BCM hat im Sommer vereinzelt Techno-Nächte, aber die Szene ist in Palma, rund 15 km entfernt. Overclub, Selva und Wave sind die richtigen Adressen.' },
+          { q: 'Was kostet eine Techno-Party auf Mallorca?', a: 'Vorverkaufstickets für eine Clubnacht beginnen bei etwa 15 € und können in der letzten Stufe 40 € erreichen. Die Preise ändern sich mit jedem Line-up.' },
+          { q: 'Wann beginnen Techno-Partys in Palma?', a: 'Die meisten öffnen zwischen 23:45 und 0 Uhr und schließen zwischen 5:30 und 6 Uhr. Open-Air-Termine beginnen am Nachmittag.' },
+        ],
+        fuentes: 'Guide zuletzt geprüft im Dezember 2026. Quellen: mallorca.com, Mixmag, Xceed, Planomato, seemallorca.com, Website von Es Gremi und Kalender von Where We Go.',
       },
     },
   },
+}
+
+// Un cruce con guia escrita a mano se indexa aunque la agenda este vacia,
+// igual que zoneIsIndexable con las ciudades. Lo usan robots, sitemap,
+// prerender y enlaces internos: si difieren, Google recibe senales cruzadas.
+export function genreZoneIsIndexable(zone: string, genre: string, upcomingEvents: number) {
+  return Boolean(GENRE_ZONE_GUIDES[zone]?.[genre]) || upcomingEvents >= MIN_EVENTS_GENRE_INDEX
+}
+
+// Los generos indexables de una zona, de mas a menos agenda. Recorre tambien
+// los que tienen guia, que sin eventos proximos no aparecen en `counts`.
+export function indexableGenres(zone: string, counts: Map<string, number>): string[] {
+  const todos = new Set([...Array.from(counts.keys()), ...Object.keys(GENRE_ZONE_GUIDES[zone] || {})])
+  return Array.from(todos)
+    .filter((g) => genreZoneIsIndexable(zone, g, counts.get(g) || 0))
+    .sort((a, b) => (counts.get(b) || 0) - (counts.get(a) || 0))
 }
 
 export function genreZoneGuide(zone: string, genre: string, locale: string): GenreZoneGuide | undefined {
@@ -1287,29 +1382,38 @@ export function genreZoneGuide(zone: string, genre: string, locale: string): Gen
 
 export function genreZoneGuideHeadings(locale: string) {
   const copy: Record<string, {
-    escena: (g: string, z: string) => string; salas: (g: string, z: string) => string
-    temporada: (g: string, z: string) => string; precio: (g: string, z: string) => string; consejos: (g: string, z: string) => string
+    escena: (g: string, z: string) => string; salas: (g: string, z: string) => string; estilos: (g: string, z: string) => string; djs: (g: string, z: string) => string
+    temporada: (g: string, z: string) => string; precio: (g: string, z: string) => string; transporte: (g: string, z: string) => string; consejos: (g: string, z: string) => string
   }> = {
     es: {
       escena: (g, z) => `La escena de ${g} en ${z}`,
       salas: (g, z) => `Dónde escuchar ${g} en ${z}`,
+      estilos: (g) => `Qué ${g} suena en cada sala`,
+      djs: (g, z) => `DJs de ${g} en ${z}`,
       temporada: (g, z) => `Cuándo ir a fiestas de ${g} en ${z}`,
       precio: (g, z) => `Cuánto cuesta una fiesta de ${g} en ${z}`,
+      transporte: () => 'Cómo llegar y cómo volver',
       consejos: (g, z) => `Consejos para una noche de ${g} en ${z}`,
     },
     en: {
       escena: (g, z) => `The ${g} scene in ${z}`,
       salas: (g, z) => `Where to hear ${g} in ${z}`,
+      estilos: (g) => `What kind of ${g} each club plays`,
+      djs: (g, z) => `${g} DJs in ${z}`,
       temporada: (g, z) => `When to go to ${g} parties in ${z}`,
       precio: (g, z) => `How much a ${g} night costs in ${z}`,
+      transporte: () => 'Getting there and back',
       consejos: (g, z) => `Tips for a ${g} night in ${z}`,
     },
     de: {
-      escena: (g, z) => `Die ${g}-Szene in ${z}`,
-      salas: (g, z) => `Wo man ${g} in ${z} hört`,
-      temporada: (g, z) => `Wann man zu ${g}-Partys in ${z} gehen sollte`,
-      precio: (g, z) => `Was eine ${g}-Nacht in ${z} kostet`,
-      consejos: (g, z) => `Tipps für eine ${g}-Nacht in ${z}`,
+      escena: (g, z) => `Die ${g}-Szene ${germanZonePrep(z)} ${z}`,
+      salas: (g, z) => `Wo man ${g} ${germanZonePrep(z)} ${z} hört`,
+      estilos: (g) => `Welcher ${g} in welchem Club läuft`,
+      djs: (g, z) => `${g}-DJs ${germanZonePrep(z)} ${z}`,
+      temporada: (g, z) => `Wann man ${germanZonePrep(z)} ${z} zu ${g}-Partys gehen sollte`,
+      precio: (g, z) => `Was eine ${g}-Nacht ${germanZonePrep(z)} ${z} kostet`,
+      transporte: () => 'Hinkommen und zurück',
+      consejos: (g, z) => `Tipps für eine ${g}-Nacht ${germanZonePrep(z)} ${z}`,
     },
   }
   return copy[locale] || copy[routing.defaultLocale]
