@@ -253,6 +253,12 @@ export async function renderZoneGenrePage(params: Params, expectedSegment: strin
           <Link href={`/${params.zone}`} className="text-xs px-3 py-1.5 rounded-full border border-white/15 text-white/60 hover:text-white transition-colors" prefetch={false}>
             {zoneName}
           </Link>
+          {/* Las demas guias de la zona: el mapa vacio deja solo las que tienen guia. */}
+          {indexableGenres(zoneName, new Map()).filter((g) => g !== genre).map((g) => (
+            <Link key={g} href={zoneGenrePath(params.zone, g, params.locale)} className="text-xs px-3 py-1.5 rounded-full border border-white/15 text-white/60 hover:text-white transition-colors" prefetch={false}>
+              {zoneGenreMeta(g, zoneName, params.locale).eyebrow}
+            </Link>
+          ))}
         </div>
       </div>
     </div>
