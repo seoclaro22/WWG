@@ -8,7 +8,7 @@ import { routing } from '@/i18n/routing'
 import { buildAlternates, ogImage } from '@/lib/seo'
 import { dictionaries } from '@/lib/dictionaries'
 import {
-  indexableGenres, WHEN_KEYS, zoneIsIndexable, formatEventDate, relatedLinksLabels, whenMeta, whenSlug,
+  genreLabel, indexableGenres, WHEN_KEYS, zoneIsIndexable, formatEventDate, relatedLinksLabels, whenMeta, whenSlug,
   zoneFaq, zoneFaqHeading, zoneMeta, zoneGuide, zoneGuideHeadings,
 } from '@/lib/seo-pages'
 import { EventListJsonLd } from '@/components/EventListJsonLd'
@@ -172,7 +172,7 @@ export default async function ZonePage({ params }: { params: { locale: string; z
                 className="text-xs px-3 py-1.5 rounded-full border border-white/15 text-white/60 hover:text-white hover:border-white/30 transition-colors"
                 prefetch={false}
               >
-                {g}
+                {genreLabel(g, params.locale)}
               </Link>
             ))}
           </div>

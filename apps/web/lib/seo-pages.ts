@@ -221,10 +221,18 @@ export function whenMeta(key: WhenKey, zone: string, locale: string): PageCopy {
   return (copy[locale] || copy[routing.defaultLocale])[key]
 }
 
+// El nombre que ve el usuario. En la base el genero es una clave ("Regueton",
+// sin tilde) y no se toca porque de ella salen los filtros y las URLs.
+export function genreLabel(genre: string, locale: string) {
+  if (genre !== 'Regueton') return genre
+  return locale === 'es' ? 'Reguetón' : 'Reggaeton'
+}
+
 // Cruce genero x zona: "discotecas techno en Valencia". Es la consulta de
 // alguien que ya sabe que musica quiere, y las fichas de genero sueltas no la
 // responden porque mezclan ciudades.
-export function zoneGenreMeta(genre: string, zone: string, locale: string): PageCopy {
+export function zoneGenreMeta(nombre: string, zone: string, locale: string): PageCopy {
+  const genre = genreLabel(nombre, locale)
   const copy: Record<string, PageCopy> = {
     es: {
       title: `Fiestas de ${genre} en ${zone}`,
@@ -1233,6 +1241,7 @@ export type GenreZoneGuide = {
   intro: string
   salas: { titulo: string; texto: string; slug: string }[]
   estilos: string
+  tituloDjs?: string
   djs: { nombre: string; texto: string; slug: string }[]
   temporada: string
   precio: string
@@ -1462,6 +1471,122 @@ const GENRE_ZONE_GUIDES: Record<string, Record<string, Record<string, GenreZoneG
           { q: 'Gibt es auf Mallorca auch im Winter House?', a: 'Ja, aber weniger. Die Nächte konzentrieren sich auf Palma und Umgebung, freitags und samstags. BCM legt den Schwerpunkt auf den Sommer.' },
         ],
         fuentes: 'Guide zuletzt geprüft im Dezember 2026. Quellen: The Calendar Mallorca, mallorca.com, Skiddle, Complex, Mixmag, Planomato, seemallorca.com und Kalender von Where We Go.',
+      },
+    },
+    Regueton: {
+      es: {
+        titulo: 'Reguetón en Mallorca: discotecas y fiestas',
+        descripcion: 'Dónde bailar reguetón en Mallorca: Zar, BLVD, Enredo y Amok en Palma; Panama Jack y BCM en Magaluf. Noches, precios, edad mínima y cómo volver.',
+        intro: 'El reguetón es lo que más suena de noche en Mallorca: es el género con más fiestas de nuestra agenda. Hay dos zonas claras. En el Paseo Marítimo de Palma, Zar Society, BLVD y Enredo reúnen a un público más local y se puede ir de una sala a otra a pie. En Magaluf, Panama Jack y la sala urbana de BCM trabajan para el turista en verano. Aparte está Amok, cerca del aeropuerto, con dos de las noches urbanas más grandes de la isla.',
+        salas: [
+          { titulo: 'Zar Society', slug: 'zar-society', texto: 'Paseo Marítimo, de jueves a sábado. Reguetón, éxitos comerciales y españoladas para cantar. Público sobre todo local. Algunas noches son para mayores de 23 y piden ir arreglado, así que mira las condiciones.' },
+          { titulo: 'BLVD Marítimo Club', slug: 'blvd-maritimo-club', texto: 'El antiguo Boulevard, al lado de Zar. Comercial, latino y urbano de jueves a sábado. De vez en cuando acoge KAOS, una noche de perreo.' },
+          { titulo: 'Enredo Club', slug: 'enredo-club', texto: 'Sala pequeña cerca de Portopí. Los sábados son de MENEO: reguetón, perreo y urbano. Los viernes cambia a house comercial, no te confundas de día.' },
+          { titulo: 'Amok', slug: 'amok-mallorca', texto: "En S'Aranjassa, cerca del aeropuerto. Bonitx los viernes y Mentiroso los martes son sus noches de reguetón y trap latino. También organiza tardeos de reguetón antiguo en la terraza." },
+          { titulo: 'Fitz Mallorca', slug: 'fitz-mallorca', texto: "En el edificio de Tito's, en el Paseo Marítimo. Mezcla noches comerciales con actuaciones urbanas: en su cartel han estado Saiko, Noriel, Gente de Zona y La Pantera." },
+          { titulo: 'Overclub', slug: 'overclub', texto: 'Casi todos lo asocian al techno, pero los jueves son de PARAO: reguetón, dembow y ediciones enteras de reguetón antiguo. Está en Son Rossinyol.' },
+          { titulo: 'Panama Jack', slug: 'panama-jack-magaluf', texto: 'La discoteca latina de Magaluf, en la avenida de l\'Olivera. Una fiesta temática distinta cada noche de verano, con I Love Reggaeton como la más clara. Aquí se viene por las canciones, no por el cartel.' },
+          { titulo: 'BCM Mallorca', slug: 'bcm-mallorca', texto: "En la planta baja del edificio está Tito's Calvià Beach, la sala de reguetón y dembow. Muchas noches comparten entrada, y puedes pasar de una pista a otra." },
+        ],
+        estilos: 'Para reguetón comercial y canciones que te sabes, Zar Society, BLVD y Panama Jack. Para perreo, los sábados de Enredo y las noches KAOS en BLVD. Para trap latino y urbano actual, Bonitx y Mentiroso en Amok. Para reguetón antiguo, PARAO en Overclub y los tardeos de Amok. Para dembow, Tito\'s Calvià Beach, en BCM. Para ver a un artista en directo, Fitz y BCM. Boomerang, en Son Castelló, también programa música latina en fechas sueltas.',
+        tituloDjs: 'Artistas y DJs de reguetón en Mallorca',
+        djs: [
+          { nombre: 'Picheo 808', slug: 'picheo808', texto: 'Colectivo argentino de DJs. Reguetón antiguo y actual, dembow y funk, siempre en versión original.' },
+          { nombre: 'Alex Martini', slug: 'alex-martini', texto: 'DJ y productor madrileño. Autor de Dime Bbsita, con Robledo.' },
+          { nombre: 'Kybba', slug: 'kybba', texto: 'Productor italiano que cruza dancehall, dembow y electrónica. Creó Basshall Records.' },
+          { nombre: 'Saiko', slug: 'saiko', texto: 'Cantante de Armilla, Granada. Su gran éxito es Polaris.' },
+          { nombre: 'La Pantera', slug: 'la-pantera', texto: 'Voz de la escena canaria, nacido en Las Palmas de Gran Canaria. Suena en la remezcla de Cayó la noche.' },
+          { nombre: 'Gente de Zona', slug: 'gente-de-zona', texto: 'Dúo cubano de reguetón y ritmos de la isla, con origen en Alamar, La Habana.' },
+        ],
+        temporada: 'En Palma hay reguetón todo el año: Zar Society y BLVD abren de jueves a sábado, y Enredo los viernes y sábados. Magaluf es otra historia. En julio y agosto hay fiesta latina todas las noches, pero fuera de temporada muchas salas cierran o reducen días, así que confirma antes de ir. El verano es también cuando llegan los artistas en directo.',
+        precio: 'Es de lo más asequible de la noche mallorquina. Google muestra un gasto de 10 a 20 € por persona en Zar Society, Panama Jack y Tito\'s Calvià Beach. Amok es más caro: mallorca.com sitúa la entrada habitual entre 25 y 35 €. En la edición de Halloween de Bonitx de 2026, la entrada con una copa costaba 18 € en la primera tanda y hasta 35 € en las últimas.',
+        transporte: 'Zar Society, BLVD, Fitz y Enredo están en el Paseo Marítimo, y el bus nocturno N1 de la EMT une Portopí con Porta des Camp. Panama Jack y BCM están en la misma avenida, a pocos metros. Amok queda a unos 3 km del aeropuerto y Overclub en un polígono del norte: para esas dos, taxi o coche con alguien que no beba.',
+        consejos: 'Comprueba la edad mínima: lo normal es 18, pero en Zar hay noches de 23, y BLVD ha tenido alguna sesión especial desde 16. Cuida la ropa: Zar no admite chanclas ni ropa deportiva, y en Amok pasa lo mismo con la de playa. Si vais en grupo, el Paseo Marítimo da más margen para cambiar de plan. Y si quieres solo reguetón, evita los viernes de Enredo, que son de house.',
+        faqs: [
+          { q: '¿Cuál es la mejor discoteca de reguetón en Mallorca?', a: 'En Palma, Zar Society si buscas ambiente local y éxitos, y Enredo los sábados si quieres perreo. En Magaluf, Panama Jack. Para una fiesta grande de música urbana, Bonitx, los viernes en Amok.' },
+          { q: '¿Dónde bailar reguetón en Magaluf?', a: 'En Panama Jack, dedicada a la música latina, y en Tito\'s Calvià Beach, la sala urbana del edificio de BCM. Están en la misma avenida.' },
+          { q: '¿Dónde ponen reguetón antiguo en Mallorca?', a: 'En las noches PARAO de Overclub, que tienen ediciones dedicadas al reguetón antiguo, y en los tardeos de reguetón viejo de Amok.' },
+          { q: '¿Qué días hay reguetón en Palma?', a: 'De jueves a sábado casi seguro: Zar Society y BLVD abren los tres días. Bonitx es los viernes en Amok y MENEO los sábados en Enredo.' },
+          { q: '¿Cuánto cuesta entrar a una discoteca de reguetón en Mallorca?', a: 'En las salas de Palma y Magaluf cuenta con un gasto de 10 a 20 € por persona, según Google. En Amok la entrada suele estar entre 25 y 35 €.' },
+          { q: '¿Qué edad hay que tener?', a: 'En general 18 años, con documento de identidad. Algunas noches de Zar Society son para mayores de 23.' },
+        ],
+        fuentes: 'Guía revisada en diciembre de 2026. Fuentes: mallorca.com, The Calendar Mallorca, webs de Zar Society y Panama Jack, y agenda de Where We Go.',
+      },
+      en: {
+        titulo: 'Reggaeton in Mallorca: Clubs and Parties',
+        descripcion: 'Where to dance to reggaeton in Mallorca: Zar, BLVD, Enredo and Amok in Palma, Panama Jack and BCM in Magaluf. Nights, prices, age limits and transport.',
+        intro: "Reggaeton is what you hear most at night in Mallorca: it has more parties in our listings than any other genre. There are two clear areas. On Palma's Paseo Marítimo, Zar Society, BLVD and Enredo draw a more local crowd and you can walk from one to the next. In Magaluf, Panama Jack and BCM's urban room cater to summer visitors. Then there is Amok, near the airport, with two of the island's biggest urban nights.",
+        salas: [
+          { titulo: 'Zar Society', slug: 'zar-society', texto: 'Paseo Marítimo, Thursday to Saturday. Reggaeton, chart hits and Spanish singalongs, with a mostly local crowd. Some nights are over-23s and ask for smart clothes, so check the conditions.' },
+          { titulo: 'BLVD Marítimo Club', slug: 'blvd-maritimo-club', texto: 'The former Boulevard, next to Zar. Commercial, Latin and urban music from Thursday to Saturday. It occasionally hosts KAOS, a perreo night.' },
+          { titulo: 'Enredo Club', slug: 'enredo-club', texto: 'A small club near Portopí. Saturday is MENEO: reggaeton, perreo and urban. Friday switches to commercial house, so pick the right day.' },
+          { titulo: 'Amok', slug: 'amok-mallorca', texto: "In S'Aranjassa, near the airport. Bonitx on Fridays and Mentiroso on Tuesdays are its reggaeton and Latin trap nights. It also runs old-school reggaeton afternoons on the terrace." },
+          { titulo: 'Fitz Mallorca', slug: 'fitz-mallorca', texto: "In the Tito's building on the Paseo Marítimo. It mixes commercial nights with urban live acts: Saiko, Noriel, Gente de Zona and La Pantera have all been on the bill." },
+          { titulo: 'Overclub', slug: 'overclub', texto: 'Most people link it with techno, but Thursdays belong to PARAO: reggaeton, dembow and whole editions of old-school reggaeton. It is in Son Rossinyol.' },
+          { titulo: 'Panama Jack', slug: 'panama-jack-magaluf', texto: "Magaluf's Latin club, on Avinguda de l'Olivera. A different themed party every summer night, with I Love Reggaeton the clearest choice. You come here for the songs, not the line-up." },
+          { titulo: 'BCM Mallorca', slug: 'bcm-mallorca', texto: "The ground floor of the building holds Tito's Calvià Beach, the reggaeton and dembow room. On many nights one ticket covers both, so you can move between dance floors." },
+        ],
+        estilos: "For commercial reggaeton and songs you already know, Zar Society, BLVD and Panama Jack. For perreo, Saturdays at Enredo and KAOS nights at BLVD. For Latin trap and current urban music, Bonitx and Mentiroso at Amok. For old-school reggaeton, PARAO at Overclub and Amok's afternoon parties. For dembow, Tito's Calvià Beach at BCM. For live artists, Fitz and BCM. Boomerang, in Son Castelló, also books Latin music on one-off dates.",
+        tituloDjs: 'Reggaeton artists and DJs in Mallorca',
+        djs: [
+          { nombre: 'Picheo 808', slug: 'picheo808', texto: 'Argentine DJ collective. Old and new reggaeton, dembow and funk, always in the original version.' },
+          { nombre: 'Alex Martini', slug: 'alex-martini', texto: 'DJ and producer from Madrid. Behind Dime Bbsita, with Robledo.' },
+          { nombre: 'Kybba', slug: 'kybba', texto: 'Italian producer crossing dancehall, dembow and electronic music. Founder of Basshall Records.' },
+          { nombre: 'Saiko', slug: 'saiko', texto: 'Singer from Armilla, Granada. Best known for Polaris.' },
+          { nombre: 'La Pantera', slug: 'la-pantera', texto: 'A voice of the Canary Islands scene, born in Las Palmas de Gran Canaria. Featured on the Cayó la noche remix.' },
+          { nombre: 'Gente de Zona', slug: 'gente-de-zona', texto: "Cuban duo mixing reggaeton with the island's own rhythms, from Alamar in Havana." },
+        ],
+        temporada: 'In Palma there is reggaeton all year: Zar Society and BLVD open Thursday to Saturday, and Enredo on Fridays and Saturdays. Magaluf is a different story. In July and August there is a Latin party every night, but out of season many clubs close or cut days, so check before you go. Summer is also when the live artists come.',
+        precio: "This is one of the more affordable sides of Mallorca's nightlife. Google shows a spend of €10 to €20 per person at Zar Society, Panama Jack and Tito's Calvià Beach. Amok costs more: mallorca.com puts the usual ticket at €25 to €35. For Bonitx's 2026 Halloween edition, a ticket with one drink cost €18 in the first release and up to €35 in the last ones.",
+        transporte: "Zar Society, BLVD, Fitz and Enredo are on the Paseo Marítimo, and EMT's N1 night bus links Portopí with Porta des Camp. Panama Jack and BCM are on the same avenue, a few metres apart. Amok is about 3 km from the airport and Overclub is in a northern industrial estate: for those two, take a taxi or go with a sober driver.",
+        consejos: 'Check the minimum age: 18 is normal, but Zar has over-23 nights and BLVD has run the odd special session from 16. Mind your clothes: Zar turns away flip-flops and sportswear, and Amok does the same with beachwear. If you are in a group, the Paseo Marítimo makes it easier to change plans. And if you only want reggaeton, avoid Fridays at Enredo, which are for house.',
+        faqs: [
+          { q: 'What is the best reggaeton club in Mallorca?', a: 'In Palma, Zar Society for a local crowd and hits, and Enredo on Saturdays for perreo. In Magaluf, Panama Jack. For a big urban party, Bonitx, on Fridays at Amok.' },
+          { q: 'Where can I dance to reggaeton in Magaluf?', a: "At Panama Jack, which is devoted to Latin music, and at Tito's Calvià Beach, the urban room in the BCM building. They are on the same avenue." },
+          { q: 'Where do they play old-school reggaeton in Mallorca?', a: "At Overclub's PARAO nights, which have editions devoted to it, and at Amok's old reggaeton afternoon parties." },
+          { q: 'Which nights have reggaeton in Palma?', a: 'Thursday to Saturday is a safe bet: Zar Society and BLVD open all three. Bonitx is on Fridays at Amok and MENEO on Saturdays at Enredo.' },
+          { q: 'How much does a reggaeton club in Mallorca cost?', a: 'At clubs in Palma and Magaluf, count on €10 to €20 per person, according to Google. At Amok a ticket is usually €25 to €35.' },
+          { q: 'What is the minimum age?', a: 'Generally 18, with ID. Some Zar Society nights are for over-23s only.' },
+        ],
+        fuentes: 'Guide reviewed in December 2026. Sources: mallorca.com, The Calendar Mallorca, the Zar Society and Panama Jack websites, and Where We Go listings.',
+      },
+      de: {
+        titulo: 'Reggaeton auf Mallorca: Clubs und Partys',
+        descripcion: 'Wo du auf Mallorca zu Reggaeton tanzt: Zar, BLVD, Enredo und Amok in Palma, Panama Jack und BCM in Magaluf. Abende, Preise, Mindestalter, Heimweg.',
+        intro: 'Reggaeton läuft nachts auf Mallorca am häufigsten: Kein anderes Genre hat mehr Partys in unserem Kalender. Es gibt zwei klare Zonen. An Palmas Paseo Marítimo ziehen Zar Society, BLVD und Enredo eher Einheimische an, und man kommt zu Fuß von einem Club zum nächsten. In Magaluf sind Panama Jack und der Urban-Raum im BCM auf Sommergäste eingestellt. Dazu kommt Amok nahe am Flughafen mit zwei der größten Urban-Nächte der Insel.',
+        salas: [
+          { titulo: 'Zar Society', slug: 'zar-society', texto: 'Paseo Marítimo, donnerstags bis samstags. Reggaeton, Charthits und spanische Mitsing-Songs, überwiegend einheimisches Publikum. Manche Abende sind ab 23 und verlangen gepflegte Kleidung, also die Bedingungen prüfen.' },
+          { titulo: 'BLVD Marítimo Club', slug: 'blvd-maritimo-club', texto: 'Das frühere Boulevard, direkt neben Zar. Kommerzielles, Latin und Urban von Donnerstag bis Samstag. Ab und zu läuft hier KAOS, eine Perreo-Nacht.' },
+          { titulo: 'Enredo Club', slug: 'enredo-club', texto: 'Kleiner Club nahe Portopí. Samstags ist MENEO: Reggaeton, Perreo und Urban. Freitags läuft kommerzieller House, also auf den Tag achten.' },
+          { titulo: 'Amok', slug: 'amok-mallorca', texto: "In S'Aranjassa, nahe am Flughafen. Bonitx am Freitag und Mentiroso am Dienstag sind die Nächte für Reggaeton und Latin Trap. Auf der Terrasse gibt es auch Nachmittage mit altem Reggaeton." },
+          { titulo: 'Fitz Mallorca', slug: 'fitz-mallorca', texto: "Im Gebäude des Tito's am Paseo Marítimo. Kommerzielle Abende wechseln sich mit Urban-Auftritten ab: Saiko, Noriel, Gente de Zona und La Pantera standen schon auf dem Programm." },
+          { titulo: 'Overclub', slug: 'overclub', texto: 'Die meisten denken an Techno, aber donnerstags ist PARAO: Reggaeton, Dembow und ganze Ausgaben mit altem Reggaeton. In Son Rossinyol.' },
+          { titulo: 'Panama Jack', slug: 'panama-jack-magaluf', texto: "Der Latin-Club von Magaluf, an der Avinguda de l'Olivera. Im Sommer jede Nacht eine andere Mottoparty, am eindeutigsten ist I Love Reggaeton. Hierher kommt man wegen der Songs, nicht wegen des Line-ups." },
+          { titulo: 'BCM Mallorca', slug: 'bcm-mallorca', texto: "Im Erdgeschoss des Gebäudes liegt Tito's Calvià Beach, der Raum für Reggaeton und Dembow. An vielen Abenden gilt ein Ticket für beide, man kann also zwischen den Tanzflächen wechseln." },
+        ],
+        estilos: "Für kommerziellen Reggaeton und bekannte Songs: Zar Society, BLVD und Panama Jack. Für Perreo: samstags Enredo und die KAOS-Nächte im BLVD. Für Latin Trap und aktuellen Urban: Bonitx und Mentiroso im Amok. Für alten Reggaeton: PARAO im Overclub und die Nachmittage im Amok. Für Dembow: Tito's Calvià Beach im BCM. Für Live-Auftritte: Fitz und BCM. Auch Boomerang in Son Castelló hat an einzelnen Terminen Latin-Musik.",
+        tituloDjs: 'Reggaeton-Künstler und DJs auf Mallorca',
+        djs: [
+          { nombre: 'Picheo 808', slug: 'picheo808', texto: 'DJ-Kollektiv aus Argentinien. Alter und neuer Reggaeton, Dembow und Funk, immer in der Originalversion.' },
+          { nombre: 'Alex Martini', slug: 'alex-martini', texto: 'DJ und Produzent aus Madrid. Bekannt für Dime Bbsita mit Robledo.' },
+          { nombre: 'Kybba', slug: 'kybba', texto: 'Italienischer Produzent zwischen Dancehall, Dembow und Elektronik. Hat Basshall Records gegründet.' },
+          { nombre: 'Saiko', slug: 'saiko', texto: 'Sänger aus Armilla bei Granada. Größter Hit: Polaris.' },
+          { nombre: 'La Pantera', slug: 'la-pantera', texto: 'Stimme der kanarischen Szene, geboren in Las Palmas de Gran Canaria. Zu hören im Remix von Cayó la noche.' },
+          { nombre: 'Gente de Zona', slug: 'gente-de-zona', texto: 'Kubanisches Duo aus Alamar in Havanna, das Reggaeton mit kubanischen Rhythmen mischt.' },
+        ],
+        temporada: 'In Palma gibt es das ganze Jahr Reggaeton: Zar Society und BLVD öffnen donnerstags bis samstags, Enredo freitags und samstags. In Magaluf ist das anders. Im Juli und August läuft jede Nacht eine Latin-Party, aber außerhalb der Saison schließen viele Clubs oder öffnen seltener, also vorher nachfragen. Im Sommer kommen auch die Live-Künstler.',
+        precio: "Reggaeton gehört zu den günstigeren Seiten des Nachtlebens auf Mallorca. Google zeigt für Zar Society, Panama Jack und Tito's Calvià Beach Ausgaben von 10 bis 20 € pro Person. Amok ist teurer: mallorca.com nennt 25 bis 35 € als üblichen Eintritt. Bei der Halloween-Ausgabe von Bonitx 2026 kostete das Ticket mit einem Getränk 18 € in der ersten Stufe und bis zu 35 € in den letzten.",
+        transporte: 'Zar Society, BLVD, Fitz und Enredo liegen am Paseo Marítimo, der Nachtbus N1 der EMT verbindet Portopí mit Porta des Camp. Panama Jack und BCM liegen an derselben Straße, nur wenige Meter auseinander. Amok ist rund 3 km vom Flughafen entfernt, Overclub liegt in einem Gewerbegebiet im Norden: für beide ein Taxi nehmen oder mit nüchternem Fahrer hin.',
+        consejos: 'Das Mindestalter prüfen: Üblich ist 18, aber im Zar gibt es Abende ab 23, und im BLVD gab es vereinzelt Sonderpartys ab 16. Auf die Kleidung achten: Zar lässt niemanden mit Flip-Flops oder Sportsachen rein, im Amok gilt das auch für Strandkleidung. In der Gruppe ist der Paseo Marítimo praktischer, weil man leicht den Plan ändern kann. Und wer nur Reggaeton will, meidet Enredo am Freitag, da läuft House.',
+        faqs: [
+          { q: 'Welcher ist der beste Reggaeton-Club auf Mallorca?', a: 'In Palma Zar Society für einheimisches Publikum und Hits, samstags Enredo für Perreo. In Magaluf Panama Jack. Für eine große Urban-Party Bonitx, freitags im Amok.' },
+          { q: 'Wo kann man in Magaluf zu Reggaeton tanzen?', a: "Im Panama Jack, das ganz auf Latin-Musik setzt, und im Tito's Calvià Beach, dem Urban-Raum im BCM-Gebäude. Beide liegen an derselben Straße." },
+          { q: 'Wo läuft auf Mallorca alter Reggaeton?', a: 'Bei den PARAO-Nächten im Overclub, die eigene Ausgaben dafür haben, und bei den Reggaeton-Nachmittagen im Amok.' },
+          { q: 'An welchen Tagen gibt es in Palma Reggaeton?', a: 'Donnerstag bis Samstag ist sicher: Zar Society und BLVD öffnen an allen drei Tagen. Bonitx ist freitags im Amok, MENEO samstags im Enredo.' },
+          { q: 'Was kostet ein Reggaeton-Club auf Mallorca?', a: 'In den Clubs von Palma und Magaluf laut Google mit 10 bis 20 € pro Person rechnen. Im Amok liegt der Eintritt meist bei 25 bis 35 €.' },
+          { q: 'Wie alt muss man sein?', a: 'In der Regel 18, mit Ausweis. Manche Abende im Zar Society sind erst ab 23.' },
+        ],
+        fuentes: 'Guide zuletzt geprüft im Dezember 2026. Quellen: mallorca.com, The Calendar Mallorca, Websites von Zar Society und Panama Jack sowie Kalender von Where We Go.',
       },
     },
   },

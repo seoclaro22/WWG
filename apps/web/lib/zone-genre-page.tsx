@@ -16,7 +16,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { routing } from '@/i18n/routing'
 import { buildAlternatesFor, ogImage } from '@/lib/seo'
 import { dictionaries } from '@/lib/dictionaries'
-import { genreZoneGuide, genreZoneGuideHeadings, genreZoneIsIndexable, genreZoneSummary, indexableGenres, MIN_EVENTS_GENRE_INDEX, formatEventDate, formatShortDate, zoneFaqHeading, zoneGenreMeta } from '@/lib/seo-pages'
+import { genreLabel, genreZoneGuide, genreZoneGuideHeadings, genreZoneIsIndexable, genreZoneSummary, indexableGenres, MIN_EVENTS_GENRE_INDEX, formatEventDate, formatShortDate, zoneFaqHeading, zoneGenreMeta } from '@/lib/seo-pages'
 import { EventListJsonLd } from '@/components/EventListJsonLd'
 
 type Params = { locale: string; zone: string; name: string }
@@ -101,7 +101,7 @@ export async function zoneGenreMetadata(params: Params, expectedSegment: string)
   const description = guide?.descripcion || meta.description
   const path = zoneGenrePath(params.zone, genre, params.locale)
   const count = (await fetchEvents({ zone: zoneName, genre, limit: MIN_EVENTS_GENRE_INDEX })).length
-  const images = ogImage({ eyebrow: meta.eyebrow, title: `${genre} · ${zoneName}`, subtitle: description })
+  const images = ogImage({ eyebrow: meta.eyebrow, title: `${genreLabel(genre, params.locale)} · ${zoneName}`, subtitle: description })
 
   return {
     title,
@@ -126,6 +126,7 @@ export async function renderZoneGenrePage(params: Params, expectedSegment: strin
   const guide = genreZoneGuide(zoneName, genre, params.locale)
   const title = guide?.titulo || metaTitle
   const guideH = genreZoneGuideHeadings(params.locale)
+  const nombre = genreLabel(genre, params.locale)
   // Con guia, las salas y los DJs los elige el texto y de la base solo salen
   // las fotos; sin guia, se listan los clubs etiquetados con el genero.
   const [events, clubs, djs] = await Promise.all([
@@ -149,7 +150,7 @@ export async function renderZoneGenrePage(params: Params, expectedSegment: strin
     const next = soonest
       ? { title: soonest.name, club: soonest.club_name || zoneName, date: formatShortDate(soonest.start_at, params.locale) }
       : undefined
-    return genreZoneSummary(zoneName, genre, params.locale, events.length, clubNames, next)
+    return genreZoneSummary(zoneName, nombre, params.locale, events.length, clubNames, next)
   })()
 
   return (
@@ -163,7 +164,7 @@ export async function renderZoneGenrePage(params: Params, expectedSegment: strin
         <Breadcrumbs locale={params.locale} items={[
           { name: dict['nav.home'] || 'Inicio', href: '/' },
           { name: zoneName, href: `/${params.zone}` },
-          { name: genre },
+          { name: nombre },
         ]} />
 
         <div>
@@ -184,7 +185,7 @@ export async function renderZoneGenrePage(params: Params, expectedSegment: strin
             cruce zona x genero que se ha investigado de verdad. */}
         {guide && (
           <div className="space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-widest text-[#d8af3a]/70">{guideH.escena(genre, zoneName)}</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-[#d8af3a]/70">{guideH.escena(nombre, zoneName)}</h2>
             <p className="text-sm text-white/70 leading-relaxed max-w-2xl">{guide.intro}</p>
           </div>
         )}
@@ -224,13 +225,13 @@ export async function renderZoneGenrePage(params: Params, expectedSegment: strin
 
         {guide && (
           <>
-            {tarjetas(guideH.salas(genre, zoneName), guide.salas.map((x) => ({ ...x, href: clubPath({ id: x.slug, slug: x.slug }), foto: foto(clubs, x.slug) })))}
-            {parrafo(guideH.estilos(genre, zoneName), guide.estilos)}
-            {tarjetas(guideH.djs(genre, zoneName), guide.djs.map((x) => ({ ...x, titulo: x.nombre, href: djPath({ id: x.slug, slug: x.slug }), foto: foto(djs, x.slug) })))}
-            {parrafo(guideH.temporada(genre, zoneName), guide.temporada)}
-            {parrafo(guideH.precio(genre, zoneName), guide.precio)}
-            {parrafo(guideH.transporte(genre, zoneName), guide.transporte)}
-            {parrafo(guideH.consejos(genre, zoneName), guide.consejos)}
+            {tarjetas(guideH.salas(nombre, zoneName), guide.salas.map((x) => ({ ...x, href: clubPath({ id: x.slug, slug: x.slug }), foto: foto(clubs, x.slug) })))}
+            {parrafo(guideH.estilos(nombre, zoneName), guide.estilos)}
+            {tarjetas(guide.tituloDjs || guideH.djs(nombre, zoneName), guide.djs.map((x) => ({ ...x, titulo: x.nombre, href: djPath({ id: x.slug, slug: x.slug }), foto: foto(djs, x.slug) })))}
+            {parrafo(guideH.temporada(nombre, zoneName), guide.temporada)}
+            {parrafo(guideH.precio(nombre, zoneName), guide.precio)}
+            {parrafo(guideH.transporte(nombre, zoneName), guide.transporte)}
+            {parrafo(guideH.consejos(nombre, zoneName), guide.consejos)}
             <div className="space-y-3">
               <h2 className={H2}>{zoneFaqHeading(params.locale)}</h2>
               <div className="grid gap-3 md:grid-cols-2">
@@ -248,7 +249,7 @@ export async function renderZoneGenrePage(params: Params, expectedSegment: strin
 
         <div className="flex flex-wrap gap-2 pt-2 border-t border-white/10">
           <Link href={genrePath(genre, params.locale)} className="text-xs px-3 py-1.5 rounded-full border border-[#d8af3a]/30 text-[#d8af3a] hover:bg-[#d8af3a]/10 transition-colors" prefetch={false}>
-            {genre}
+            {nombre}
           </Link>
           <Link href={`/${params.zone}`} className="text-xs px-3 py-1.5 rounded-full border border-white/15 text-white/60 hover:text-white transition-colors" prefetch={false}>
             {zoneName}
