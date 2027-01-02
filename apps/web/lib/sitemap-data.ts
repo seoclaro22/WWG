@@ -4,6 +4,7 @@ import { countUpcomingEvents, fetchClubIdsWithUpcomingEvents, fetchDjIdsWithUpco
 import { localizedUrl, hreflangMap } from '@/lib/seo'
 import { MIN_EVENTS_GENRE_INDEX, MIN_EVENTS_TO_INDEX, WHEN_KEYS, clubIsIndexable, djIsIndexable, indexableGenres, nearSlug, zoneIsIndexable, whenRange, whenSlug } from '@/lib/seo-pages'
 import { routing } from '@/i18n/routing'
+import { festivalesDe } from '@/lib/festivales'
 import { clubPath, djPath, eventPath, genrePath, zoneGenrePath } from '@/lib/hrefs'
 
 // Los datos de cada bloque del sitemap, separados de la ruta que los sirve.
@@ -178,6 +179,8 @@ export async function zoneEntries(): Promise<Entry[]> {
       for (const genre of indexableGenres(zoneName, await fetchZoneGenreCounts(zoneName))) {
         out.push(...localizedEntries((locale) => zoneGenrePath(slug, genre, locale), { changeFrequency: 'daily', priority: 0.7 }))
       }
+
+      for (const f of festivalesDe(zoneName)) out.push(...entries(`/${slug}/${f.slug}`, { changeFrequency: 'weekly', priority: 0.7 }))
 
       return out
     }))

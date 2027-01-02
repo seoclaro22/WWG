@@ -10,19 +10,26 @@ import {
   MIN_EVENTS_TO_INDEX, WHEN_KEYS, formatEventDate, resolveWhenSlug, whenMeta, whenRange, whenSlug,
 } from '@/lib/seo-pages'
 import { EventListJsonLd } from '@/components/EventListJsonLd'
+import { festivalPorSlug, festivalesDe } from '@/lib/festivales'
+import { festivalMetadata, renderFestivalPage } from '@/lib/festival-page'
 
 export const revalidate = 300
 
 export async function generateStaticParams() {
-  const zones = Array.from((await fetchZonesMap()).keys())
+  const zones = Array.from((await fetchZonesMap()).entries())
   return routing.locales.flatMap((locale) =>
-    zones.flatMap((zone) => WHEN_KEYS.map((key) => ({ locale, zone, when: whenSlug(key, locale) })))
+    zones.flatMap(([zone, name]) => [
+      ...WHEN_KEYS.map((key) => ({ locale, zone, when: whenSlug(key, locale) })),
+      ...festivalesDe(name).map((f) => ({ locale, zone, when: f.slug })),
+    ])
   )
 }
 
 export async function generateMetadata({ params }: { params: { locale: string; zone: string; when: string } }) {
   const key = resolveWhenSlug(params.when, params.locale)
-  const zoneName = key ? await resolveZoneSlug(params.zone) : null
+  const zoneName = await resolveZoneSlug(params.zone)
+  const festival = zoneName ? festivalPorSlug(zoneName, params.when) : undefined
+  if (zoneName && festival) return festivalMetadata(festival, zoneName, params)
   // Con loading.tsx la respuesta va en streaming: si esperamos al componente,
   // la cabecera 200 ya se envio y el notFound() acaba siendo un soft 404.
   if (!key || !zoneName) notFound()
@@ -46,10 +53,12 @@ export async function generateMetadata({ params }: { params: { locale: string; z
 }
 
 export default async function WhenPage({ params }: { params: { locale: string; zone: string; when: string } }) {
-  const key = resolveWhenSlug(params.when, params.locale)
-  if (!key) return notFound()
   const zoneName = await resolveZoneSlug(params.zone)
   if (!zoneName) return notFound()
+  const festival = festivalPorSlug(zoneName, params.when)
+  if (festival) return renderFestivalPage(festival, zoneName, params)
+  const key = resolveWhenSlug(params.when, params.locale)
+  if (!key) return notFound()
 
   const { title, eyebrow, intro, empty } = whenMeta(key, zoneName, params.locale)
   const { from, to } = whenRange(key)

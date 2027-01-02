@@ -18,19 +18,20 @@ import { buildAlternatesFor, ogImage } from '@/lib/seo'
 import { dictionaries } from '@/lib/dictionaries'
 import { genreLabel, genreZoneGuide, genreZoneGuideHeadings, genreZoneIsIndexable, genreZoneSummary, indexableGenres, MIN_EVENTS_GENRE_INDEX, formatEventDate, formatShortDate, zoneFaqHeading, zoneGenreMeta } from '@/lib/seo-pages'
 import { EventListJsonLd } from '@/components/EventListJsonLd'
+import { festivalesDe } from '@/lib/festivales'
 
 type Params = { locale: string; zone: string; name: string }
 
-const H2 = 'text-xs font-semibold uppercase tracking-widest text-[#d8af3a]/70'
+export const H2 = 'text-xs font-semibold uppercase tracking-widest text-[#d8af3a]/70'
 
-const parrafo = (titulo: string, texto: string) => (
+export const parrafo = (titulo: string, texto: string) => (
   <div className="space-y-3">
     <h2 className={H2}>{titulo}</h2>
     <p className="text-sm text-white/70 leading-relaxed max-w-2xl">{texto}</p>
   </div>
 )
 
-const tarjetas = (titulo: string, items: { slug: string; titulo: string; texto: string; href: string; foto: string | null }[]) => (
+export const tarjetas = (titulo: string, items: { slug: string; titulo: string; texto: string; href: string; foto: string | null }[]) => (
   <div className="space-y-3">
     <h2 className={H2}>{titulo}</h2>
     <div className="grid gap-3 md:grid-cols-2">
@@ -258,6 +259,11 @@ export async function renderZoneGenrePage(params: Params, expectedSegment: strin
           {indexableGenres(zoneName, new Map()).filter((g) => g !== genre).map((g) => (
             <Link key={g} href={zoneGenrePath(params.zone, g, params.locale)} className="text-xs px-3 py-1.5 rounded-full border border-white/15 text-white/60 hover:text-white transition-colors" prefetch={false}>
               {zoneGenreMeta(g, zoneName, params.locale).eyebrow}
+            </Link>
+          ))}
+          {festivalesDe(zoneName).map((f) => (
+            <Link key={f.slug} href={`/${params.zone}/${f.slug}`} className="text-xs px-3 py-1.5 rounded-full border border-white/15 text-white/60 hover:text-white transition-colors" prefetch={false}>
+              {f.nombre}
             </Link>
           ))}
         </div>

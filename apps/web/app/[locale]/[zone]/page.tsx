@@ -11,6 +11,7 @@ import {
   genreLabel, indexableGenres, WHEN_KEYS, zoneIsIndexable, formatEventDate, relatedLinksLabels, whenMeta, whenSlug,
   zoneFaq, zoneFaqHeading, zoneMeta, zoneGuide, zoneGuideHeadings,
 } from '@/lib/seo-pages'
+import { festivalesDe } from '@/lib/festivales'
 import { EventListJsonLd } from '@/components/EventListJsonLd'
 import { zoneGenrePath } from '@/lib/hrefs'
 
@@ -173,6 +174,16 @@ export default async function ZonePage({ params }: { params: { locale: string; z
                 prefetch={false}
               >
                 {genreLabel(g, params.locale)}
+              </Link>
+            ))}
+            {festivalesDe(zoneName).map((f) => (
+              <Link
+                key={f.slug}
+                href={`/${params.zone}/${f.slug}`}
+                className="text-xs px-3 py-1.5 rounded-full border border-white/15 text-white/60 hover:text-white hover:border-white/30 transition-colors"
+                prefetch={false}
+              >
+                {f.nombre}
               </Link>
             ))}
           </div>
